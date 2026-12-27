@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-bs-theme="dark">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,19 +9,19 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--emas:#e8c56a;--teks:#eef1fb;--redup:#a9b2d0;--kartu:#131c38;--garis:rgba(232,197,106,.24)}
+:root{--emas:#8a6314;--teks:#16213a;--redup:#5d6785;--garis:#e3e8f5}
 [hidden]{display:none!important}
-body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:var(--teks);min-height:100vh;background:radial-gradient(900px 500px at 8% -5%,#2b3a80 0,transparent 60%),radial-gradient(800px 500px at 100% 10%,#4a1f6b 0,transparent 55%),#0a0f22 fixed}
+body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:var(--teks);min-height:100vh;background:#f4f7fd}
 h4,.angka,#rinci h5{font-family:'Playfair Display',Georgia,serif}
 .wadah{max-width:1180px;margin:auto;padding:0 14px}
-.atas{padding:26px 0 20px}.atas h4{color:var(--emas);font-size:1.9rem}.atas small{color:var(--redup)}
-.atas+.wadah{padding-bottom:30px}
-.kartu{background:linear-gradient(160deg,#18234a,var(--kartu));border:1px solid var(--garis);border-radius:20px;padding:20px;height:100%;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.angka{font-size:2.6rem;font-weight:800;line-height:1.2;color:var(--emas)}
+.atas{padding:26px 0 70px;color:#fff;background:linear-gradient(100deg,#1565c0,#5b3fc4);border-bottom:4px solid #f0c75e}.atas h4{font-size:1.9rem}.atas small{color:#e3e9ff}
+.atas+.wadah{margin-top:-46px;padding-bottom:30px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:20px;padding:20px;height:100%;box-shadow:0 10px 28px rgba(30,50,120,.1)}
+.angka{font-size:2.6rem;font-weight:800;line-height:1.2;color:#1f3f99}
 .label{color:var(--redup);font-weight:600;font-size:.83rem}
 h6{color:var(--emas);margin-bottom:16px}
-.ikon{float:right;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--garis);color:var(--emas)}
-.rel{height:9px;background:rgba(255,255,255,.09);border-radius:9px;overflow:hidden}
+.ikon{float:right;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff4d6;color:var(--emas)}
+.rel{height:9px;background:#e8ecf6;border-radius:9px;overflow:hidden}
 .rel>div{height:100%;background:#3987e5;border-radius:9px}
 .baris{display:grid;grid-template-columns:70px 1fr 34px;gap:10px;align-items:center;margin-bottom:11px;font-weight:700;font-size:.85rem}
 .jk{display:flex;gap:2px;height:22px;margin:14px 0}.jk div{border-radius:5px}
@@ -30,13 +30,13 @@ h6{color:var(--emas);margin-bottom:16px}
 .kolom>div{flex:1;min-width:26px;max-width:44px;text-align:center;font-size:.7rem;font-weight:700}
 .kolom i{display:block;background:#3987e5;border-radius:5px 5px 0 0}
 .table{font-size:.87rem;white-space:nowrap;--bs-table-bg:transparent}
-thead th{color:var(--emas)!important;border-bottom-color:var(--emas)!important}
+thead th{color:#1f3f99!important;background:#eef2fc!important}
 .btn{border-radius:30px}
 .btn-primary{background:linear-gradient(100deg,#c99a35,#f3da92);border:0;color:#1b1405;font-weight:700}
-.form-control,.form-select{background-color:#0d142b;border-color:var(--garis);border-radius:14px}
+.form-control,.form-select{border-color:var(--garis);border-radius:14px}
 #masuk{max-width:390px;margin:12vh auto}
-dialog{background:#131c38;color:var(--teks);border:1px solid var(--emas);border-radius:22px;padding:24px;width:min(94vw,640px)}
-dialog::backdrop{background:rgba(3,6,18,.75)}
+dialog{background:#fff;color:var(--teks);border:0;box-shadow:0 30px 80px rgba(0,0,0,.3);border-radius:22px;padding:24px;width:min(94vw,640px)}
+dialog::backdrop{background:rgba(10,20,60,.5)}
 dialog dt{color:var(--redup);font-size:.8rem}dialog dd{font-weight:700;margin-bottom:8px;overflow-wrap:anywhere}
 @media print{.atas,.tanpa-cetak{display:none!important}body{background:#fff;color:#000}.kartu{background:#fff;border:0;box-shadow:none;padding:0}.table{--bs-table-color:#000;color:#000}thead th{color:#000!important}}
 </style>
@@ -117,14 +117,32 @@ async function ambil() {
     gambar();
 }
 
+const KUNCI = 'spmb_admin';
+const simpan = (v) => { try { v ? localStorage.setItem(KUNCI, v) : localStorage.removeItem(KUNCI); } catch (e) {} };
+
+function bukaDash() {
+    $('masuk').hidden = true; $('dash').hidden = false; $('sandi').value = "";
+    clearInterval(jeda);
+    jeda = setInterval(muat, 60000);
+}
+
+// keluar otomatis hanya bila kata sandi sudah diganti; gangguan internet tidak mengeluarkan
+async function muat() {
+    try { await ambil(); }
+    catch (e) {
+        if (e.message === "Kata sandi salah.") { simpan(""); location.reload(); }
+        else $('waktu_muat').innerText = "Gagal memperbarui, akan dicoba lagi";
+    }
+}
+
 $('masuk').onsubmit = async (e) => {
     e.preventDefault();
     sandi = $('sandi').value;
     $('pesan').innerText = ""; $('tombol_masuk').disabled = true; $('tombol_masuk').innerText = "Memeriksa...";
     try {
         await ambil();
-        $('masuk').hidden = true; $('dash').hidden = false; $('sandi').value = "";
-        jeda = setInterval(() => ambil().catch(() => $('waktu_muat').innerText = "Gagal memperbarui, akan dicoba lagi"), 60000);
+        simpan(sandi);
+        bukaDash();
     } catch (err) {
         $('pesan').innerText = err instanceof TypeError || err instanceof SyntaxError ? "Tidak bisa menghubungi server." : err.message;
     }
@@ -267,7 +285,10 @@ $('tp').onchange = gambar;
 $('cari').oninput = tabel;
 $('f_kelas').onchange = tabel;
 $('segarkan').onclick = () => ambil().catch(e => alert(e.message));
-$('keluar').onclick = () => { sandi = ""; semua = []; clearInterval(jeda); location.reload(); };
+$('keluar').onclick = () => { simpan(""); sandi = ""; semua = []; clearInterval(jeda); location.reload(); };
+
+try { sandi = localStorage.getItem(KUNCI) || ""; } catch (e) {}
+if (sandi) { bukaDash(); $('waktu_muat').innerText = "Memuat data..."; muat(); }
 </script>
 </body>
 </html>
