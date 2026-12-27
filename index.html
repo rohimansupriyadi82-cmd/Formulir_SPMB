@@ -247,6 +247,13 @@
             .centang { width: 78px; height: 78px; margin: 0 auto 12px; border-radius: 50%; background: linear-gradient(135deg,#11998e,#38ef7d); color: #fff; font-size: 36px; display: flex; align-items: center; justify-content: center; }
             .nomor { font-size: 1.6rem; font-weight: 900; color: #1a237e; background: #fff8c4; border: 2px dashed #fbc02d; border-radius: 16px; padding: 8px; }
         }
+        @media screen {
+            .kuota-kartu { margin: 24px 24px 0; padding: 18px 22px; border-radius: 22px; color: #fff; background: linear-gradient(120deg,#1565c0,#7b1fa2); box-shadow: 0 10px 24px rgba(123,31,162,.3); }
+            .kuota-kartu.penuh { background: linear-gradient(120deg,#c62828,#ef6c00); }
+            .kuota-angka { font-size: 2.6rem; font-weight: 900; line-height: 1; }
+            .kuota-kartu .rel { background: rgba(255,255,255,.3); height: 14px; margin-top: 10px; }
+            #kuota_isi { height: 100%; width: 0; border-radius: 20px; background: linear-gradient(90deg,#38ef7d,#fdd835); transition: width 1s; }
+        }
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     </style>
 </head>
@@ -286,6 +293,14 @@
                     </div>
                 </div>
             </div>
+        </div>
+
+        <div class="kuota-kartu" id="kartu_kuota">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+                <div><div class="fw-bold"><i class="fa-solid fa-ticket"></i> SISA KUOTA PENDAFTARAN</div><div class="small" id="kuota_teks">Memuat...</div></div>
+                <div class="kuota-angka" id="kuota_sisa">-</div>
+            </div>
+            <div class="rel"><div id="kuota_isi"></div></div>
         </div>
 
         <div class="m-4 alert alert-info shadow-sm" style="border-left: 5px solid #0dcaf0;">
@@ -809,6 +824,30 @@
         $('label_acuan').innerText = "1 Juli " + tahunAwal();
         $('p_acuan').innerText = "1 Juli " + tahunAwal();
         sinkronUsia();
+        muatKuota();
+    }
+
+    async function muatKuota() {
+        const tp = $('input_tahun_pelajaran').value, kartu = $('kartu_kuota');
+        const tampil = (sisa, teks, persen) => {
+            $('kuota_sisa').innerText = sisa; $('kuota_teks').innerText = teks; $('kuota_isi').style.width = persen + "%";
+        };
+        kartu.classList.remove('penuh');
+        $('btn_simpan').disabled = false;
+        if (!CONFIG.SCRIPT_URL) return tampil("-", "Spreadsheet belum terhubung", 0);
+        tampil("…", "Memuat kuota TP " + tp, 0);
+        try {
+            const k = await (await fetch(CONFIG.SCRIPT_URL + "?tp=" + encodeURIComponent(tp))).json();
+            if (tp !== $('input_tahun_pelajaran').value) return;      // TP sudah diganti
+            if (typeof k.sisa !== "number") throw new Error("versi skrip lama");
+            tampil(k.sisa, k.sisa ? `TP ${tp}: ${k.terisi} dari ${k.kuota} kursi terisi` : `TP ${tp}: kuota ${k.kuota} sudah PENUH`,
+                Math.min(100, k.terisi / k.kuota * 100));
+            kartu.classList.toggle('penuh', k.sisa === 0);
+            // yang sudah terdaftar di perangkat ini tetap boleh memperbaiki data
+            $('btn_simpan').disabled = k.sisa === 0 && !nomorDaftar;
+        } catch (e) {
+            if (tp === $('input_tahun_pelajaran').value) tampil("-", "Kuota belum bisa dimuat", 0);
+        }
     }
 
     function updateNamaSekolah() {
@@ -1012,6 +1051,7 @@
             clearTimeout(timer);
             btn.disabled = false;
             btn.innerHTML = isiAwal;
+            muatKuota();
         }
     }
 
@@ -1062,7 +1102,7 @@
         for (const el of form.elements) el.style.border = "";
         idKirim = buatId(); nomorDaftar = "";
         $('pesan_status').className = "alert d-none";
-        isiTanggalHariIni(); aturWali(); sinkronUsia(); cekNIK(); perbaruiKemajuan();
+        isiTanggalHariIni(); aturWali(); sinkronUsia(); cekNIK(); perbaruiKemajuan(); muatKuota();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
