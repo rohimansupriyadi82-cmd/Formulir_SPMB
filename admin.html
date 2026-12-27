@@ -1,38 +1,44 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Dashboard Admin SPMB</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-    body { font-family: 'Nunito', 'Segoe UI', sans-serif; background: #f1f4fb; color: #16213a; }
-    [hidden] { display: none !important; }
-    .atas { background: linear-gradient(90deg,#1565c0,#7b1fa2); color: #fff; padding: 18px 0 62px; }
-    .wadah { max-width: 1140px; margin: auto; padding: 0 14px; }
-    .kartu { background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 8px 24px rgba(20,40,100,.09); height: 100%; }
-    .angka { font-size: 2.3rem; font-weight: 900; line-height: 1.1; }
-    .label { color: #5d6785; font-weight: 700; font-size: .85rem; }
-    .ikon { float: right; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #e8f0fd; color: #1565c0; font-size: 1.2rem; }
-    .rel { height: 10px; background: #e5e9f2; border-radius: 10px; overflow: hidden; }
-    .rel > div { height: 100%; background: #2a78d6; border-radius: 0 10px 10px 0; }
-    .baris { display: grid; grid-template-columns: 70px 1fr 34px; gap: 10px; align-items: center; margin-bottom: 9px; font-weight: 700; font-size: .85rem; }
-    .jk { display: flex; gap: 2px; height: 22px; margin: 14px 0; }
-    .jk div { border-radius: 4px; }
-    .titik { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
-    .kolom { display: flex; align-items: flex-end; gap: 4px; height: 150px; overflow-x: auto; }
-    .kolom > div { flex: 1; min-width: 26px; max-width: 44px; text-align: center; font-size: .7rem; font-weight: 700; }
-    .kolom i { display: block; background: #2a78d6; border-radius: 4px 4px 0 0; }
-    .table { font-size: .87rem; white-space: nowrap; }
-    #masuk { max-width: 390px; margin: 12vh auto; }
-    dialog { border: 0; border-radius: 22px; padding: 24px; width: min(94vw, 640px); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
-    dialog::backdrop { background: rgba(10,20,60,.5); }
-    dialog dt { color: #5d6785; font-size: .8rem; }
-    dialog dd { font-weight: 700; margin-bottom: 8px; overflow-wrap: anywhere; }
-    @media print { .atas, .tanpa-cetak { display: none !important; } body { background: #fff; } .kartu { box-shadow: none; padding: 0; } }
+:root{--emas:#e8c56a;--teks:#eef1fb;--redup:#a9b2d0;--kartu:#131c38;--garis:rgba(232,197,106,.24)}
+[hidden]{display:none!important}
+body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:var(--teks);min-height:100vh;background:radial-gradient(900px 500px at 8% -5%,#2b3a80 0,transparent 60%),radial-gradient(800px 500px at 100% 10%,#4a1f6b 0,transparent 55%),#0a0f22 fixed}
+h4,.angka,#rinci h5{font-family:'Playfair Display',Georgia,serif}
+.wadah{max-width:1180px;margin:auto;padding:0 14px}
+.atas{padding:26px 0 20px}.atas h4{color:var(--emas);font-size:1.9rem}.atas small{color:var(--redup)}
+.atas+.wadah{padding-bottom:30px}
+.kartu{background:linear-gradient(160deg,#18234a,var(--kartu));border:1px solid var(--garis);border-radius:20px;padding:20px;height:100%;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.angka{font-size:2.6rem;font-weight:800;line-height:1.2;color:var(--emas)}
+.label{color:var(--redup);font-weight:600;font-size:.83rem}
+h6{color:var(--emas);margin-bottom:16px}
+.ikon{float:right;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--garis);color:var(--emas)}
+.rel{height:9px;background:rgba(255,255,255,.09);border-radius:9px;overflow:hidden}
+.rel>div{height:100%;background:#3987e5;border-radius:9px}
+.baris{display:grid;grid-template-columns:70px 1fr 34px;gap:10px;align-items:center;margin-bottom:11px;font-weight:700;font-size:.85rem}
+.jk{display:flex;gap:2px;height:22px;margin:14px 0}.jk div{border-radius:5px}
+.titik{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.kolom{display:flex;align-items:flex-end;gap:5px;height:150px;overflow-x:auto}
+.kolom>div{flex:1;min-width:26px;max-width:44px;text-align:center;font-size:.7rem;font-weight:700}
+.kolom i{display:block;background:#3987e5;border-radius:5px 5px 0 0}
+.table{font-size:.87rem;white-space:nowrap;--bs-table-bg:transparent}
+thead th{color:var(--emas)!important;border-bottom-color:var(--emas)!important}
+.btn{border-radius:30px}
+.btn-primary{background:linear-gradient(100deg,#c99a35,#f3da92);border:0;color:#1b1405;font-weight:700}
+.form-control,.form-select{background-color:#0d142b;border-color:var(--garis);border-radius:14px}
+#masuk{max-width:390px;margin:12vh auto}
+dialog{background:#131c38;color:var(--teks);border:1px solid var(--emas);border-radius:22px;padding:24px;width:min(94vw,640px)}
+dialog::backdrop{background:rgba(3,6,18,.75)}
+dialog dt{color:var(--redup);font-size:.8rem}dialog dd{font-weight:700;margin-bottom:8px;overflow-wrap:anywhere}
+@media print{.atas,.tanpa-cetak{display:none!important}body{background:#fff;color:#000}.kartu{background:#fff;border:0;box-shadow:none;padding:0}.table{--bs-table-color:#000;color:#000}thead th{color:#000!important}}
 </style>
 </head>
 <body>
@@ -49,7 +55,7 @@
 
 <div id="dash" hidden>
     <div class="atas"><div class="wadah d-flex flex-wrap gap-2 justify-content-between align-items-center">
-        <div><h4 class="fw-bold mb-0">📊 Dashboard SPMB</h4><small id="waktu_muat"></small></div>
+        <div><h4 class="fw-bold mb-0">Dashboard SPMB</h4><div class="fw-bold">SDN Muara Bakti 01</div><small id="waktu_muat"></small></div>
         <div class="d-flex flex-wrap gap-2">
             <select id="tp" class="form-select form-select-sm w-auto" aria-label="Tahun pelajaran"></select>
             <button class="btn btn-light btn-sm" id="segarkan"><i class="fa-solid fa-rotate"></i> Segarkan</button>
@@ -57,7 +63,7 @@
         </div>
     </div></div>
 
-    <div class="wadah" style="margin-top:-44px">
+    <div class="wadah">
         <div class="row g-3 tanpa-cetak">
             <div class="col-6 col-lg-3"><div class="kartu"><span class="ikon"><i class="fa-solid fa-users"></i></span><div class="label">Pendaftar</div><div class="angka" id="k_total"></div></div></div>
             <div class="col-6 col-lg-3"><div class="kartu"><span class="ikon"><i class="fa-solid fa-ticket"></i></span><div class="label">Sisa kuota</div><div class="angka" id="k_sisa"></div></div></div>
@@ -141,9 +147,9 @@ function gambar() {
     $('g_kelas').innerHTML = Object.keys(kelas).sort().map(k => `<div class="baris" title="${esc(k)}: ${kelas[k]} anak"><span>${esc(k)}</span><div class="rel"><div style="width:${kelas[k] / maks * 100}%"></div></div><span>${kelas[k]}</span></div>`).join("") || '<p class="label">Belum ada data</p>';
 
     const L = d.filter(p => p.jk === "Laki-laki").length, P = n - L;
-    $('g_jk').innerHTML = n ? `<div class="jk">${L ? `<div style="flex:${L};background:#2a78d6" title="Laki-laki: ${L}"></div>` : ""}${P ? `<div style="flex:${P};background:#eb6834" title="Perempuan: ${P}"></div>` : ""}</div>
-        <div class="fw-bold"><span class="titik" style="background:#2a78d6"></span>Laki-laki: ${L}</div>
-        <div class="fw-bold"><span class="titik" style="background:#eb6834"></span>Perempuan: ${P}</div>` : '<p class="label">Belum ada data</p>';
+    $('g_jk').innerHTML = n ? `<div class="jk">${L ? `<div style="flex:${L};background:#3987e5" title="Laki-laki: ${L}"></div>` : ""}${P ? `<div style="flex:${P};background:#d95926" title="Perempuan: ${P}"></div>` : ""}</div>
+        <div class="fw-bold"><span class="titik" style="background:#3987e5"></span>Laki-laki: ${L}</div>
+        <div class="fw-bold"><span class="titik" style="background:#d95926"></span>Perempuan: ${P}</div>` : '<p class="label">Belum ada data</p>';
 
     const hari = hitung(d, p => p.waktu.slice(0, 10)), kunci = Object.keys(hari).sort().slice(-14), puncak = Math.max(1, ...kunci.map(k => hari[k]));
     $('g_hari').innerHTML = kunci.map(k => `<div title="${esc(k)}: ${hari[k]} pendaftar">${hari[k]}<i style="height:${hari[k] / puncak * 110}px"></i>${esc(k.slice(8) + '/' + k.slice(5, 7))}</div>`).join("") || '<p class="label">Belum ada data</p>';
@@ -155,39 +161,62 @@ function gambar() {
 }
 
 const sekolah = (p) => p.sekolah || "SDN Muara Bakti 01";
-const pesanWA = (p) => `Yth. Bapak/Ibu Orang Tua/Wali,
+const tglRapi = (w) => new Date(w.replace(' ', 'T')).toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
+const pesanWA = (p) => `Assalamu’alaikum Warahmatullahi Wabarakatuh.
 
-Pendaftaran SPMB ${sekolah(p)} Tahun Pelajaran ${p.tahun_pelajaran} *sudah kami terima*.
+Yth. Bapak/Ibu Orang Tua/Wali dari *${p.nama}*,
 
-No. Pendaftaran: *${p.nomor}*
-Nama: ${p.nama}
-Kelas: ${p.kelas}
-Waktu daftar: ${p.waktu}
+Terima kasih telah mempercayakan pendidikan putra/putri Bapak/Ibu kepada ${sekolah(p)}. Dengan senang hati kami sampaikan bahwa pendaftaran SPMB Tahun Pelajaran ${p.tahun_pelajaran} *telah kami terima* dengan rincian berikut:
 
-Pesan ini adalah tanda terima pendaftaran, bukan pengumuman kelulusan/penerimaan. Mohon disimpan.
+▫️ No. Pendaftaran: *${p.nomor}*
+▫️ Nama: ${p.nama}
+▫️ Kelas: ${p.kelas}
+▫️ Waktu daftar: ${tglRapi(p.waktu)}
 
-Terima kasih,
-Panitia SPMB`;
+Pesan ini dikirim melalui nomor resmi Admin SPMB sebagai tanda terima pendaftaran. Mohon disimpan, ya.
+
+Jika ada data yang perlu diperbaiki, silakan balas pesan ini.
+
+Wassalamu’alaikum Warahmatullahi Wabarakatuh.
+
+Hormat kami,
+*Panitia SPMB ${sekolah(p)}*`;
 
 function buktiPDF(p) {
     if (!window.jspdf) return alert("Pustaka PDF belum termuat. Periksa internet lalu muat ulang.");
     const doc = new window.jspdf.jsPDF({ format: 'a5' });
-    const tengah = (t, y, ukuran, gaya = 'normal') => { doc.setFont('helvetica', gaya).setFontSize(ukuran); doc.text(t, 74, y, { align: 'center' }); };
-    tengah('BUKTI PENDAFTARAN', 18, 15, 'bold');
-    tengah('SPMB ' + sekolah(p), 25, 11);
-    tengah('Tahun Pelajaran ' + p.tahun_pelajaran, 31, 10);
-    doc.setLineWidth(0.6).line(12, 36, 136, 36);
-    tengah(p.nomor, 48, 18, 'bold');
-    let y = 60;
-    [['Nama', p.nama], ['Jenis kelamin', p.jk], ['Tempat, tgl lahir', p.tempat_lahir + ', ' + p.tgl_lahir_id],
-     ['Kelas', p.kelas], ['Nama ayah', p.ayah_nama], ['Nama ibu', p.ibu_nama], ['Waktu daftar', p.waktu]].forEach(([l, v]) => {
-        const isi = doc.setFont('helvetica', 'normal').setFontSize(10).splitTextToSize(String(v || '-'), 86);
-        doc.text(l, 12, y); doc.text(':', 45, y); doc.text(isi, 49, y);
-        y += isi.length * 5 + 3;
+    const navy = [19, 28, 56], emas = [201, 154, 53], abu = [105, 112, 135];
+    const tulis = (t, x, y, ukuran, warna = navy, gaya = 'normal', huruf = 'helvetica', align = 'left') => {
+        doc.setFont(huruf, gaya).setFontSize(ukuran).setTextColor(...warna); doc.text(t, x, y, { align });
+    };
+    const tengah = (t, y, u, w, g, h) => tulis(t, 74, y, u, w, g, h, 'center');
+    doc.setFillColor(...navy).rect(0, 0, 148, 43, 'F');
+    doc.setFillColor(...emas).rect(0, 43, 148, 1.5, 'F');
+    tengah('Bukti Pendaftaran', 18, 22, [243, 218, 146], 'bold', 'times');
+    tengah('SPMB ' + sekolah(p), 28, 11, [255, 255, 255], 'bold');
+    tengah('Tahun Pelajaran ' + p.tahun_pelajaran, 35, 9, [200, 206, 228]);
+
+    doc.setFillColor(253, 247, 230).setDrawColor(...emas).roundedRect(12, 52, 124, 24, 4, 4, 'FD');
+    tengah('Nomor pendaftaran', 60, 9, abu);
+    tengah(p.nomor, 70, 19, navy, 'bold');
+
+    let y = 85;
+    [['Nama lengkap', p.nama], ['Jenis kelamin', p.jk], ['Tempat, tanggal lahir', p.tempat_lahir + ', ' + p.tgl_lahir_id],
+     ['Kelas yang dituju', p.kelas], ['Nama ayah', p.ayah_nama], ['Nama ibu', p.ibu_nama], ['Waktu daftar', tglRapi(p.waktu)]].forEach(([l, v], n) => {
+        const isi = doc.setFont('helvetica', 'bold').setFontSize(10).splitTextToSize(String(v || '-'), 74);
+        const tinggi = isi.length * 4.5 + 5;
+        if (n % 2 === 0) doc.setFillColor(243, 245, 251).roundedRect(12, y - 5.5, 124, tinggi, 2, 2, 'F');
+        tulis(l, 16, y, 9, abu);
+        tulis(isi, 58, y, 10, navy, 'bold');
+        y += tinggi;
     });
-    doc.setFontSize(9).text(doc.splitTextToSize('Pendaftaran sudah diterima panitia. Bukti ini bukan pengumuman penerimaan peserta didik.', 124), 12, y + 6);
-    doc.text('Panitia SPMB,', 100, y + 22);
-    doc.text('(..............................)', 94, y + 44);
+    y = Math.max(y + 3, 150);
+    tulis(doc.setFontSize(9).splitTextToSize('Terima kasih telah mendaftar. Simpan bukti ini sebagai tanda bahwa data pendaftaran sudah diterima panitia.', 124), 12, y, 9, abu);
+    doc.setDrawColor(31, 122, 77).setLineWidth(0.8).roundedRect(14, 172, 46, 16, 3, 3, 'S');
+    tulis('TERDAFTAR', 37, 182, 13, [31, 122, 77], 'bold', 'helvetica', 'center');
+    tulis('Panitia SPMB', 111, 169, 10, navy, 'normal', 'helvetica', 'center');
+    doc.setDrawColor(...abu).setLineWidth(0.2).line(88, 191, 134, 191);
+    doc.setFillColor(...navy).rect(0, 203, 148, 7, 'F');
 
     const nama = 'Bukti ' + p.nomor + '.pdf';
     const file = new File([doc.output('blob')], nama, { type: 'application/pdf' });
