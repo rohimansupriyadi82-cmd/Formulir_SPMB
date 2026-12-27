@@ -89,6 +89,7 @@
 <dialog id="rinci"></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9MqvhSdRW5l8BzdDZP0clrPMynDRymu-NTOdzuk9_basbFORmqVYLyg4NeIOKoA/exec";
 const $ = (id) => document.getElementById(id);
@@ -153,15 +154,59 @@ function gambar() {
     tabel();
 }
 
+const sekolah = (p) => p.sekolah || "SDN Muara Bakti 01";
+const pesanWA = (p) => `Yth. Bapak/Ibu Orang Tua/Wali,
+
+Pendaftaran SPMB ${sekolah(p)} Tahun Pelajaran ${p.tahun_pelajaran} *sudah kami terima*.
+
+No. Pendaftaran: *${p.nomor}*
+Nama: ${p.nama}
+Kelas: ${p.kelas}
+Waktu daftar: ${p.waktu}
+
+Pesan ini adalah tanda terima pendaftaran, bukan pengumuman kelulusan/penerimaan. Mohon disimpan.
+
+Terima kasih,
+Panitia SPMB`;
+
+function buktiPDF(p) {
+    if (!window.jspdf) return alert("Pustaka PDF belum termuat. Periksa internet lalu muat ulang.");
+    const doc = new window.jspdf.jsPDF({ format: 'a5' });
+    const tengah = (t, y, ukuran, gaya = 'normal') => { doc.setFont('helvetica', gaya).setFontSize(ukuran); doc.text(t, 74, y, { align: 'center' }); };
+    tengah('BUKTI PENDAFTARAN', 18, 15, 'bold');
+    tengah('SPMB ' + sekolah(p), 25, 11);
+    tengah('Tahun Pelajaran ' + p.tahun_pelajaran, 31, 10);
+    doc.setLineWidth(0.6).line(12, 36, 136, 36);
+    tengah(p.nomor, 48, 18, 'bold');
+    let y = 60;
+    [['Nama', p.nama], ['Jenis kelamin', p.jk], ['Tempat, tgl lahir', p.tempat_lahir + ', ' + p.tgl_lahir_id],
+     ['Kelas', p.kelas], ['Nama ayah', p.ayah_nama], ['Nama ibu', p.ibu_nama], ['Waktu daftar', p.waktu]].forEach(([l, v]) => {
+        const isi = doc.setFont('helvetica', 'normal').setFontSize(10).splitTextToSize(String(v || '-'), 86);
+        doc.text(l, 12, y); doc.text(':', 45, y); doc.text(isi, 49, y);
+        y += isi.length * 5 + 3;
+    });
+    doc.setFontSize(9).text(doc.splitTextToSize('Pendaftaran sudah diterima panitia. Bukti ini bukan pengumuman penerimaan peserta didik.', 124), 12, y + 6);
+    doc.text('Panitia SPMB,', 100, y + 22);
+    doc.text('(..............................)', 94, y + 44);
+
+    const nama = 'Bukti ' + p.nomor + '.pdf';
+    const file = new File([doc.output('blob')], nama, { type: 'application/pdf' });
+    // di HP: langsung pilih WhatsApp; di komputer: unduh
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] }))
+        navigator.share({ files: [file], title: nama }).catch(e => { if (e.name !== 'AbortError') doc.save(nama); });
+    else doc.save(nama);
+}
+
 function tabel() {
     const q = $('cari').value.trim().toLowerCase(), k = $('f_kelas').value;
     tampil = perTP().filter(p => (!k || p.kelas === k) && (!q || [p.nama, p.nik, p.nis, p.nomor].join(" ").toLowerCase().includes(q)))
         .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
     $('isi').innerHTML = tampil.map((p, i) => {
-        const wa = p.hp.replace(/\D/g, '').replace(/^0/, '62');
+        const wa = p.hp.replace(/\D/g, '').replace(/^0/, '62').replace(/^8/, '628');
         return `<tr><td>${i + 1}</td><td class="fw-bold">${esc(p.nama)}</td><td>${esc(p.nis)}</td><td>${p.jk === "Laki-laki" ? "L" : "P"}</td><td>${esc(p.kelas)}</td><td>${esc(p.usia)}</td><td>${esc(p.nomor)}</td>
         <td class="tanpa-cetak"><button class="btn btn-sm btn-outline-primary" data-i="${i}" title="Lihat rincian"><i class="fa-solid fa-eye"></i></button>
-        ${wa ? `<a class="btn btn-sm btn-outline-success" href="https://wa.me/${wa}" target="_blank" rel="noopener noreferrer" title="WhatsApp orang tua"><i class="fa-brands fa-whatsapp"></i></a>` : ""}</td></tr>`;
+        ${wa ? `<a class="btn btn-sm btn-outline-success" href="https://wa.me/${wa}?text=${encodeURIComponent(pesanWA(p))}" target="_blank" rel="noopener noreferrer" title="Kirim pesan pendaftaran diterima via WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>` : ""}
+        <button class="btn btn-sm btn-outline-danger" data-pdf="${i}" title="Bukti pendaftaran (PDF)"><i class="fa-solid fa-file-pdf"></i></button></td></tr>`;
     }).join("") || '<tr><td colspan="8" class="text-center py-4 label">Tidak ada data</td></tr>';
     $('jumlah_tampil').innerText = tampil.length + " peserta ditampilkan";
 }
@@ -169,6 +214,8 @@ function tabel() {
 const RINCI = [['nomor','No. Pendaftaran'],['nis','NIS'],['waktu','Waktu daftar'],['jenis_daftar','Jenis'],['kelas','Kelas'],['jk','Jenis kelamin'],['nisn','NISN'],['nik','NIK'],['no_kk','No. KK'],['tempat_lahir','Tempat lahir'],['tgl_lahir_id','Tanggal lahir'],['usia','Usia'],['ket_usia','Keterangan usia'],['agama','Agama'],['asal','Asal'],['sekolah_asal','Sekolah asal'],['alamat','Alamat'],['desa','Desa'],['kecamatan','Kecamatan'],['hp','No HP'],['ayah_nama','Ayah'],['ayah_kerja','Pekerjaan ayah'],['ibu_nama','Ibu'],['ibu_kerja','Pekerjaan ibu'],['wali_nama','Wali'],['pkh','KIP/PKH'],['jarak','Jarak']];
 
 $('isi').onclick = (e) => {
+    const c = e.target.closest('button[data-pdf]');
+    if (c) return buktiPDF(tampil[c.dataset.pdf]);
     const b = e.target.closest('button[data-i]');
     if (!b) return;
     const p = tampil[b.dataset.i];
