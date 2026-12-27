@@ -972,27 +972,27 @@
     ['input','change','click'].forEach(ev => document.addEventListener(ev, () => { cekNIK(); perbaruiKemajuan(); }));
 
     function periksa() {
-        const v = (n) => F(n).value.trim();
+        const v = (n) => F(n).value.trim(), E = [];
         const wajib = [["asal","Asal Sebelumnya"],["nama","Nama Lengkap"],["jk","Jenis Kelamin"],["tempat_lahir","Tempat Lahir"],
             ["agama","Agama"],["alamat","Alamat Rumah"],["desa","Desa/Kelurahan"],["kecamatan","Kecamatan"],["kabupaten","Kabupaten"],
             ["provinsi","Provinsi"],["hp","No HP Orang Tua"],["ibu_nama","Nama Ibu"],["jarak","Jarak ke Sekolah"]];
-        for (const [n, label] of wajib) if (!v(n)) return [n, label + " wajib diisi."];
-        if (!$('nama_sekolah').value.trim()) return [null, "Nama Sekolah Tujuan wajib diisi."];
-        if (v('nik').length !== 16) return ["nik", "NIK Siswa harus tepat 16 digit."];
-        if (v('no_kk').length !== 16) return ["no_kk", "No. KK harus tepat 16 digit."];
-        if (v('nik') === v('no_kk')) return ["nik", "NIK Siswa dan No. KK tidak boleh sama."];
-        if (nisnWajib() && !v('nisn')) return ["nisn", "NISN wajib diisi untuk masuk SD dari TK/RA/PAUD atau pindahan."];
-        if (v('nisn') && v('nisn').length !== 10) return ["nisn", "NISN harus tepat 10 digit."];
-        if (F('jenis_daftar').value === "Pindahan" && !v('sekolah_asal')) return ["sekolah_asal", "Nama Sekolah Asal wajib diisi untuk pindahan."];
-        if (!/^(\+62|62|0)8\d{7,12}$/.test(v('hp'))) return ["hp", "No HP tidak valid. Contoh: 081234567890."];
-        if (F('tinggal').value === "Wali" && !v('wali_nama')) return ["wali_nama", "Nama Wali wajib diisi."];
+        for (const [n, label] of wajib) if (!v(n)) E.push([n, label + " wajib diisi."]);
+        if (!$('nama_sekolah').value.trim()) E.push([null, "Nama Sekolah Tujuan wajib diisi."]);
+        if (v('nik').length !== 16) E.push(["nik", "NIK Siswa harus tepat 16 digit."]);
+        if (v('no_kk').length !== 16) E.push(["no_kk", "No. KK harus tepat 16 digit."]);
+        if (v('nik') === v('no_kk')) E.push(["nik", "NIK Siswa dan No. KK tidak boleh sama."]);
+        if (nisnWajib() && !v('nisn')) E.push(["nisn", "NISN wajib diisi untuk masuk SD dari TK/RA/PAUD atau pindahan."]);
+        if (v('nisn') && v('nisn').length !== 10) E.push(["nisn", "NISN harus tepat 10 digit."]);
+        if (F('jenis_daftar').value === "Pindahan" && !v('sekolah_asal')) E.push(["sekolah_asal", "Nama Sekolah Asal wajib diisi untuk pindahan."]);
+        if (!/^(\+62|62|0)8\d{7,12}$/.test(v('hp'))) E.push(["hp", "No HP tidak valid. Contoh: 081234567890."]);
+        if (F('tinggal').value === "Wali" && !v('wali_nama')) E.push(["wali_nama", "Nama Wali wajib diisi."]);
         for (const p of ['ayah','ibu','wali']) {
             if (p === 'wali' && F('tinggal').value !== "Wali") continue;
             const nik = v(p + '_nik'), th = v(p + '_tahun');
-            if (nik && nik.length !== 16) return [p + '_nik', "NIK " + p + " harus 16 digit."];
-            if (th && (th.length !== 4 || +th < 1920 || +th > new Date().getFullYear() - 15)) return [p + '_tahun', "Tahun lahir " + p + " tidak wajar."];
+            if (nik && nik.length !== 16) E.push([p + '_nik', "NIK " + p + " harus 16 digit."]);
+            if (th && (th.length !== 4 || +th < 1920 || +th > new Date().getFullYear() - 15)) E.push([p + '_tahun', "Tahun lahir " + p + " tidak wajar."]);
         }
-        return null;
+        return E;
     }
 
     function ambilData() {
@@ -1012,7 +1012,8 @@
     }
 
     async function prosesSimpan() {
-        const salah = periksa();
+        const salah = periksa()[0];
+        if (salah && salah[0]) keLangkahIsian(salah[0]);
         if (salah) {
             alert("⚠️ " + salah[1]);
             const el = salah[0] && F(salah[0]);
@@ -1112,6 +1113,103 @@
         aturWali();
         gantiTahun();
     };
+</script>
+
+<style>
+@media screen {
+  .lk-sembunyi { display: none !important; }
+  .lk-atas { position: sticky; top: 0; z-index: 20; background: #fff; padding: 10px 0; }
+  .lk-atas b { color: #1a237e; }
+  .lk-rel { height: 8px; background: #e6e9f5; border-radius: 8px; overflow: hidden; margin-top: 6px; }
+  .lk-rel div { height: 100%; background: linear-gradient(90deg,#1565c0,#7b1fa2); transition: width .3s; }
+  .lk-nav { display: flex; gap: 10px; margin: 14px 0; }
+  .lk-nav button { flex: 1; min-height: 50px; border-radius: 30px; font-weight: 700; }
+  .lk-kanan { animation: lkKanan .3s ease-out; }
+  .lk-kiri { animation: lkKiri .3s ease-out; }
+  @keyframes lkKanan { from { transform: translateX(60px); opacity: 0 } }
+  @keyframes lkKiri { from { transform: translateX(-60px); opacity: 0 } }
+  #formPendaftaran { overflow-x: clip; }
+}
+@media (prefers-reduced-motion: reduce) { .lk-kanan, .lk-kiri { animation: none; } }
+@media print { .lk-atas, .lk-nav, #lk_ringkas { display: none !important; } }
+</style>
+<script>
+let keLangkahIsian = () => {};
+(() => {
+    const area = $('area_isian'), anak = area.querySelector('.sec-anak');
+    // identitas anak dipecah: bagian alamat menjadi langkah sendiri
+    const kolom = F('alamat').closest('[class*="col-"]');
+    const alamat = document.createElement('div');
+    alamat.className = 'section-container sec-anak';
+    alamat.innerHTML = '<div class="section-title"><i class="fa-solid fa-house"></i> ALAMAT DAN KONTAK</div><div class="row"></div>';
+    while (kolom.nextSibling) alamat.lastChild.append(kolom.nextSibling);
+    alamat.lastChild.prepend(kolom);
+    anak.after(alamat);
+
+    const ringkas = document.createElement('div');
+    ringkas.id = 'lk_ringkas'; ringkas.className = 'alert alert-info';
+    $('btn_simpan').before(ringkas);
+
+    const q = (c) => [...area.querySelectorAll(c)];
+    const akhir = [...q('.sec-titimangsa'), ringkas, $('btn_simpan'), form.querySelector('[onclick="formulirBaru()"]')];
+    const langkah = [['Data anak', [anak]], ['Alamat dan kontak', [alamat]], ['Orang tua / wali', q('.sec-ortu')],
+        ['Data periodik', q('.sec-periodik')], ['Periksa dan kirim', akhir]];
+
+    // bagian di atas formulir (judul, cek usia, panduan) hanya tampil di langkah 1
+    const pembuka = [];
+    for (let e = form.previousElementSibling; e; e = e.previousElementSibling) pembuka.push(e);
+    // panduan dilipat agar halaman pertama tidak panjang
+    const judul = [...document.querySelectorAll('h6')].find(h => h.textContent.includes('PANDUAN'));
+    if (judul) {
+        const lipat = document.createElement('details');
+        lipat.innerHTML = '<summary class="fw-bold">Panduan pengisian (ketuk untuk membaca)</summary>';
+        const kotak = judul.parentElement;
+        judul.remove(); lipat.append(...kotak.childNodes); kotak.append(lipat);
+    }
+
+    const atas = document.createElement('div');
+    atas.className = 'lk-atas';
+    atas.innerHTML = '<b aria-live="polite"></b><div class="lk-rel"><div></div></div>';
+    form.prepend(atas);
+    const nav = document.createElement('div');
+    nav.className = 'lk-nav';
+    nav.innerHTML = '<button type="button" class="btn btn-outline-secondary">Kembali</button><button type="button" class="btn btn-primary">Lanjut</button>';
+    area.after(nav);
+    const [mundur, maju] = nav.children;
+    let kini = 0;
+
+    function tampil(n, gulir = true) {
+        const arah = n < kini ? 'lk-kiri' : 'lk-kanan';
+        kini = n;
+        langkah.forEach(([, isi], i) => isi.forEach(el => {
+            el.classList.remove('lk-kanan', 'lk-kiri');
+            el.classList.toggle('lk-sembunyi', i !== n);
+            if (i === n) { void el.offsetWidth; el.classList.add(arah); }
+        }));
+        pembuka.forEach(el => el.classList.toggle('lk-sembunyi', n > 0));
+        atas.firstChild.textContent = `Langkah ${n + 1} dari ${langkah.length}: ${langkah[n][0]}`;
+        atas.querySelector('.lk-rel div').style.width = (n + 1) / langkah.length * 100 + '%';
+        mundur.hidden = n === 0;
+        maju.hidden = n === langkah.length - 1;
+        if (n === langkah.length - 1) {
+            ringkas.innerText = 'Periksa sebelum menyimpan:\n' + [['Nama', 'nama'], ['NIK', 'nik'], ['Alamat', 'alamat'], ['No HP', 'hp'], ['Nama ibu', 'ibu_nama']]
+                .map(([l, k]) => l + ': ' + (F(k).value.trim() || '(belum diisi)')).join('\n');
+        }
+        if (gulir) atas.scrollIntoView({ behavior: 'smooth' });
+    }
+    const diLangkah = (nama, i) => { const el = F(nama); return el && langkah[i][1].some(k => k.contains(el)); };
+    keLangkahIsian = (nama) => { const i = langkah.findIndex((_, i) => diLangkah(nama, i)); if (i >= 0 && i !== kini) tampil(i); };
+
+    maju.onclick = () => {
+        if (area.disabled) return alert('Isi tanggal lahir anak terlebih dahulu.');
+        const salah = periksa().find(([n]) => n && diLangkah(n, kini));
+        if (salah) { alert('⚠️ ' + salah[1]); const el = F(salah[0]); el.focus(); tandai(el, true); el.addEventListener('input', () => tandai(el, false), { once: true }); return; }
+        tampil(kini + 1);
+    };
+    mundur.onclick = () => tampil(kini - 1);
+    form.addEventListener('reset', () => setTimeout(() => tampil(0)));
+    tampil(0, false);
+})();
 </script>
 </body>
 </html>
