@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aplikasi SPMB 2026 - TAHUN PELJARAN 2026/2027</title>
+    <title>Aplikasi SPMB - SDN MUARA BAKTI 01</title>
     
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -46,13 +46,17 @@
             .form-control, .form-select { 
                 border-radius: 8px; 
                 margin-bottom: 12px; 
-                min-width: 145px; 
+                min-width: 0; 
             }
 
             .btn-simpan { background: linear-gradient(to right, #11998e, #38ef7d); color:white; padding: 15px; font-weight: bold; width: 100%; border-radius: 10px; border: none; font-size: 1.2rem; cursor: pointer; transition: 0.3s; margin-bottom: 20px;}
             .btn-simpan:hover { transform: scale(1.02); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
 
-            .locked-form { opacity: 0.5; pointer-events: none; filter: grayscale(1); }
+            fieldset:disabled { opacity: 0.5; filter: grayscale(1); }
+            .banner-jenjang { display: block; width: 100%; aspect-ratio: 1536 / 620; object-fit: cover; object-position: center 48%; max-height: 300px; background: #fff; }
+            .wajib::after { content: " *"; color: #dc3545; }
+            .hp-field { position: absolute; left: -9999px; }
+            .btn-simpan:disabled { opacity: .6; cursor: wait; transform: none; }
             .app-footer { text-align: center; margin-top: 20px; padding: 20px; color: #666; font-size: 0.9rem; }
             
             /* Sembunyikan template cetak & watermark dari layar Web */
@@ -77,6 +81,7 @@
             /* Pembungkus Halaman untuk kendali Konten & Watermark */
             .page-container {
                 position: relative;
+                isolation: isolate;
                 width: 100%;
                 overflow: hidden;
                 box-sizing: border-box;
@@ -113,6 +118,7 @@
                 margin-right: 15px;
             }
             .title-wrapper { text-align: left; }
+            .ribbon-sekolah { max-width: 100%; }
             .dapodik-blue { font-size: 40pt; font-weight: 900; color: #1a237e; letter-spacing: -2px; margin: 0; line-height: 1; text-transform: lowercase; }
             .dapodik-orange { font-size: 16pt; font-weight: 900; color: #e65100; letter-spacing: 1px; margin: 0; margin-top: 2px; text-transform: capitalize; padding-left: 2px;}
             
@@ -187,8 +193,9 @@
             }
 
             /* TABEL ISIAN PROPORSIONAL */
-            .table-print { width: 100%; border-collapse: collapse; font-size: 9.5pt; font-family: Arial, sans-serif; line-height: 1.45; } 
-            .table-print td { padding: 3.5px 2px; vertical-align: bottom; border: none; } 
+            .table-print { width: 100%; border-collapse: collapse; font-size: 9.5pt; font-family: Arial, sans-serif; line-height: 1.35; } 
+            .table-print td.t-val { border-bottom: 1px dotted #666; }
+            .table-print td { padding: 2.2px 2px; vertical-align: bottom; border: none; } 
             .t-lbl { width: 33%; font-weight: normal; vertical-align: middle;}
             .t-cln { width: 2%; text-align: center; vertical-align: middle;}
             .t-val { width: 65%; font-weight: bold; color: #000; border-bottom: 1px dotted #666; position: relative; }
@@ -215,33 +222,33 @@
         
         <div class="header-section">
             <div style="background: white; padding:10px; border-radius:10px; display: flex; align-items: center; justify-content: center;">
-                <img src="https://freeimghost.com/images/2026/01/22/Kabupaten-Bekasi.md.png" alt="Logo Kab Bekasi" class="logo" style="width: 70px; height: auto;">
+                <img src="https://freeimghost.com/images/2026/01/22/Kabupaten-Bekasi.md.png" alt="Logo Kab Bekasi" class="logo" onerror="this.parentElement.style.display='none'" style="width: 70px; height: auto;">
             </div>
             <div class="header-text">
-                <h2 class="fw-bold mb-0">PENDAFTARAN PESERTA DIDIK BARU</h2>
-<h4 class="mb-0">Tahun Pelajaran <span id="web_tahun_pelajaran">2026/2027</span></h4>
+                <h2 class="fw-bold mb-0">SISTEM PENERIMAAN MURID BARU (SPMB)</h2>
+<h4 class="mb-0">Tahun Pelajaran <span id="web_tahun_pelajaran"></span></h4>
                 <p class="mb-0 mt-2 opacity-75 fw-bold" id="web_nama_sekolah"><i class="fa-solid fa-school"></i> SDN MUARA BAKTI 01</p>
             </div>
         </div>
 
-        <div class="p-4 bg-white border-bottom">
+        <img src="gambar.png" alt="Siswa TK, SD, dan SMP" class="banner-jenjang" onerror="this.style.display='none'">
+
+        <div class="p-4 bg-white border-bottom border-top">
             <div class="row">
-                <div class="col-md-4 mb-3">
+                <div class="col-md-6 mb-3">
                     <label class="fw-bold"><i class="fa-solid fa-building-columns"></i> NAMA SEKOLAH TUJUAN</label>
-                    <input type="text" id="nama_sekolah" class="form-control border-primary" value="SDN MUARA BAKTI 01" oninput="updateNamaSekolah()">
+                    <input type="text" id="nama_sekolah" class="form-control border-primary" oninput="updateNamaSekolah()">
                 </div>
-                <div class="col-md-4 mb-3">
-                    <label class="fw-bold"><i class="fa-solid fa-calendar-days"></i> TAHUN PELAJARAN (EDITABLE)</label>
-                    <input type="text" id="input_tahun_pelajaran" class="form-control border-primary" value="2026/2027" oninput="document.getElementById('p_tahun_pelajaran').innerText = this.value; document.getElementById('web_tahun_pelajaran').innerText = this.value;">
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold"><i class="fa-solid fa-calendar-days"></i> TAHUN PELAJARAN</label>
+                    <select id="input_tahun_pelajaran" class="form-select border-primary" onchange="gantiTahun()"></select>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <label class="fw-bold"><i class="fa-solid fa-magnifying-glass"></i>🔍 VALIDASI USIA (Per 1 Juli)</label>
-                    <div class="d-flex flex-wrap gap-2 align-items-center border p-2 rounded bg-light border-primary" style="min-height: 48px;">
-                        <input type="date" id="input_cek_tgl" class="form-control mb-0 flex-grow-1" style="min-width: 140px; border:none; box-shadow:none;" onchange="sinkronUsia()">
-                        <div class="text-center flex-grow-1">
-                            <span id="hasil_hitung" class="fw-bold text-primary d-block" style="font-size: 0.85rem; white-space: nowrap;">0 Thn, 0 Bln, 0 Hr</span> 
-                            <span id="ket_status" class="badge bg-secondary p-1 no-print w-100 mt-1" style="font-size: 0.75rem;">Masukkan Tanggal</span>
-                        </div>
+                <div class="col-12">
+                    <label class="fw-bold"><i class="fa-solid fa-magnifying-glass"></i> CEK USIA &mdash; masukkan Tanggal Lahir anak (dihitung per <span id="label_acuan">1 Juli</span>)</label>
+                    <div class="row g-2 align-items-center border p-2 m-0 rounded bg-light border-primary">
+                        <div class="col-md-4"><input type="date" id="input_cek_tgl" class="form-control mb-0" onchange="sinkronUsia()" oninput="sinkronUsia()"></div>
+                        <div class="col-md-3 text-center"><span id="hasil_hitung" class="fw-bold text-primary">-</span></div>
+                        <div class="col-md-5"><span id="ket_status" class="badge bg-secondary p-2 w-100 text-wrap">Masukkan Tanggal Lahir</span></div>
                     </div>
                 </div>
             </div>
@@ -250,46 +257,63 @@
         <div class="m-4 alert alert-info shadow-sm" style="border-left: 5px solid #0dcaf0;">
             <h6 class="fw-bold mb-2"><i class="fa-solid fa-circle-info"></i> PANDUAN PENGISIAN FORMULIR:</h6>
             <ol class="mb-0 small" style="padding-left: 15px;">
-                <li>Siapkan dokumen penting: <strong>Kartu Keluarga (KK), Akta Kelahiran, dan KTP Orang Tua</strong>.</li>
-                <li>Lakukan <strong>Validasi Usia</strong> terlebih dahulu dengan memasukkan Tanggal Lahir anak pada kolom di atas form ini.</li>
-                <li>Isi NIK dan No. KK dengan teliti (harus berjumlah 16 digit angka).</li>
-                <li><strong>Jika Baru Masuk Jenjang PAUD atau TK, Maka Kolom NISN Di Kosongkan.</strong></li>
- <li><strong>Jika Berasal dari Jenjang RA/PAUD/TK WAJIB Mengisi NISN.</strong></li>
-                <li>Isi seluruh form menggunakan data yang valid. Jangan lupa mengisi <strong>Kota dan Tanggal Penandatanganan</strong> pada bagian paling bawah.</li>
-                <li>Setelah selesai, klik tombol <strong>CETAK / SAVE PDF FORMULIR</strong>, dan cetak pada kertas berukuran <strong>F4 (Folio)</strong>.</li>
+                <li>Siapkan dokumen: <strong>Kartu Keluarga (KK), Akta Kelahiran, dan KTP Orang Tua</strong>.</li>
+                <li>Pilih <strong>Tahun Pelajaran</strong>, lalu masukkan <strong>Tanggal Lahir</strong> anak. Formulir terbuka jika usia memenuhi syarat.</li>
+                <li>NIK dan No. KK harus <strong>16 digit angka</strong>. Kolom bertanda <span class="text-danger">*</span> wajib diisi.</li>
+                <li><strong>NISN:</strong> kosongkan jika masuk TK atau belum pernah sekolah. <strong>Wajib diisi</strong> jika masuk SD dari TK/RA/PAUD atau pindahan.</li>
+                <li>Klik <strong>SIMPAN &amp; CETAK</strong>. Data tersimpan ke panitia, lalu cetak pada kertas <strong>F4 (Folio)</strong>.</li>
             </ol>
         </div>
 
-        <form id="formPendaftaran" class="locked-form px-4 pb-4" onsubmit="event.preventDefault();">
-            <input type="hidden" name="ket_usia" id="hidden_ket_usia">
+        <form id="formPendaftaran" class="px-4 pb-4" onsubmit="event.preventDefault();" novalidate>
+            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <fieldset id="area_isian" disabled>
 
             <div class="section-container sec-anak">
                 <div class="section-title"><i class="fa-solid fa-child"></i> I. IDENTITAS PESERTA DIDIK</div>
                 <div class="row">
-                    <div class="col-md-12"><label><i class="fa-solid fa-user"></i> Nama Lengkap</label><input type="text" name="nama" class="form-control" required placeholder="Sesuai Akte" oninput="this.value = this.value.toUpperCase()"></div>
-                    <div class="col-md-4"><label><i class="fa-solid fa-venus-mars"></i> Jenis Kelamin</label>
+                    <div class="col-md-4"><label><i class="fa-solid fa-right-to-bracket"></i> Jenis Pendaftaran</label>
+                        <select name="jenis_daftar" class="form-select" onchange="perbaruiKelas()">
+                            <option value="Siswa Baru">Siswa Baru</option>
+                            <option value="Pindahan">Pindahan</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-school"></i> Asal Sebelumnya</label>
+                        <select name="asal" class="form-select" onchange="aturNISN()">
+                            <option value="">-- Pilih Asal --</option>
+                            <option value="Rumah Tangga (Belum Sekolah)">Belum Sekolah</option>
+                            <option value="TK/RA/PAUD">TK / RA / PAUD</option>
+                            <option value="SD/MI">SD / MI</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4"><label><i class="fa-solid fa-school-circle-check"></i> Nama Sekolah Asal</label><input type="text" name="sekolah_asal" class="form-control up" placeholder="Jika ada"></div>
+                    <div class="col-md-12"><label class="wajib"><i class="fa-solid fa-user"></i> Nama Lengkap</label><input type="text" name="nama" class="form-control" required placeholder="Sesuai Akte" data-up="1"></div>
+                    <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-venus-mars"></i> Jenis Kelamin</label>
                         <select name="jk" class="form-select">
+                            <option value="">-- Pilih --</option>
                             <option value="Laki-laki">Laki-laki</option>
                             <option value="Perempuan">Perempuan</option>
                         </select>
                     </div>
                     
-                    <div class="col-md-4"><label><i class="fa-solid fa-id-card"></i> NISN</label><input type="number" name="nisn" class="form-control" placeholder="Jika ada (10 Digit)" oninput="validasiNISN(this)"></div>
+                    <div class="col-md-4"><label id="label_nisn"><i class="fa-solid fa-id-card"></i> NISN</label><input type="text" inputmode="numeric" name="nisn" class="form-control" placeholder="Jika ada (10 Digit)" oninput="validasiNISN(this)"></div>
                     
-                    <div class="col-md-4"><label><i class="fa-solid fa-map-location-dot"></i> Tempat Lahir</label><input type="text" name="tempat_lahir" class="form-control" oninput="this.value = this.value.toUpperCase()"></div>
+                    <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-map-location-dot"></i> Tempat Lahir</label><input type="text" name="tempat_lahir" class="form-control" data-up="1"></div>
                     <div class="col-md-4"><label><i class="fa-solid fa-calendar-days"></i> Tanggal Lahir</label><input type="date" name="tgl_lahir" id="tgl_asli" class="form-control" readonly></div>
                     
-                    <div class="col-md-4"><label><i class="fa-solid fa-address-card"></i> NIK Siswa (16 Digit)</label><input type="number" name="nik" class="form-control" placeholder="Harus 16 Digit Angka" oninput="validasi16Digit(this)"></div>
-                    <div class="col-md-4"><label><i class="fa-solid fa-users-rectangle"></i> No. Kartu Keluarga</label><input type="number" name="no_kk" class="form-control" placeholder="Harus 16 Digit Angka" oninput="validasi16Digit(this)"></div>
+                    <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-address-card"></i> NIK Siswa (16 Digit)</label><input type="text" inputmode="numeric" name="nik" class="form-control" placeholder="Harus 16 Digit Angka" oninput="validasi16Digit(this)"></div>
+                    <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-users-rectangle"></i> No. Kartu Keluarga</label><input type="text" inputmode="numeric" name="no_kk" class="form-control" placeholder="Harus 16 Digit Angka" oninput="validasi16Digit(this)"></div>
                     
                     <div class="col-md-4"><label><i class="fa-solid fa-file-contract"></i> No. Akte Kelahiran</label><input type="text" name="no_akte" class="form-control"></div>
-                    <div class="col-md-4"><label><i class="fa-solid fa-mosque"></i> Agama</label>
+                    <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-mosque"></i> Agama</label>
                         <select name="agama" class="form-select">
+                            <option value="">-- Pilih --</option>
                             <option value="Islam">Islam</option>
                             <option value="Kristen">Kristen</option>
                             <option value="Katolik">Katolik</option>
                             <option value="Hindu">Hindu</option>
                             <option value="Buddha">Buddha</option>
+                            <option value="Khonghucu">Khonghucu</option>
                         </select>
                     </div>
                     <div class="col-md-4"><label><i class="fa-solid fa-credit-card"></i> Penerima KIP/PKH?</label>
@@ -299,16 +323,16 @@
                         </select>
                     </div>
                     
-                    <div class="col-md-12"><label><i class="fa-solid fa-house"></i> Alamat Rumah Lengkap</label><input type="text" name="alamat" class="form-control" placeholder="Jalan, RT/RW, Dusun" oninput="this.value = this.value.toUpperCase()"></div>
-                    <div class="col-md-3"><label><i class="fa-solid fa-map"></i> Desa/Kelurahan</label><input type="text" name="desa" class="form-control" oninput="this.value = this.value.toUpperCase()"></div>
-                    <div class="col-md-3"><label><i class="fa-solid fa-map-location"></i> Kecamatan</label><input type="text" name="kecamatan" class="form-control" oninput="this.value = this.value.toUpperCase()"></div>
-                    <div class="col-md-3"><label><i class="fa-solid fa-city"></i> Kabupaten</label><input type="text" name="kabupaten" class="form-control" oninput="this.value = this.value.toUpperCase()"></div>
-                    <div class="col-md-3"><label><i class="fa-solid fa-map-pin"></i> Provinsi</label><input type="text" name="provinsi" class="form-control" oninput="this.value = this.value.toUpperCase()"></div>
+                    <div class="col-md-12"><label class="wajib"><i class="fa-solid fa-house"></i> Alamat Rumah Lengkap</label><input type="text" name="alamat" class="form-control" placeholder="Jalan, RT/RW, Dusun" data-up="1"></div>
+                    <div class="col-md-3"><label class="wajib"><i class="fa-solid fa-map"></i> Desa/Kelurahan</label><input type="text" name="desa" class="form-control" data-up="1"></div>
+                    <div class="col-md-3"><label class="wajib"><i class="fa-solid fa-map-location"></i> Kecamatan</label><input type="text" name="kecamatan" class="form-control" value="BABELAN" data-up="1"></div>
+                    <div class="col-md-3"><label class="wajib"><i class="fa-solid fa-city"></i> Kabupaten</label><input type="text" name="kabupaten" class="form-control" value="BEKASI" data-up="1"></div>
+                    <div class="col-md-3"><label class="wajib"><i class="fa-solid fa-map-pin"></i> Provinsi</label><input type="text" name="provinsi" class="form-control" value="JAWA BARAT" data-up="1"></div>
                     
-                    <div class="col-md-4"><label><i class="fa-solid fa-envelope"></i> Kode Pos</label><input type="number" name="kode_pos" class="form-control"></div>
+                    <div class="col-md-4"><label><i class="fa-solid fa-envelope"></i> Kode Pos</label><input type="text" inputmode="numeric" name="kode_pos" class="form-control"></div>
                     <div class="col-md-4"><label><i class="fa-solid fa-sitemap"></i> Anak Ke-</label><input type="number" name="anak_ke" class="form-control"></div>
                     <div class="col-md-4"><label><i class="fa-solid fa-house-user"></i> Jenis Tinggal</label>
-                        <select name="tinggal" class="form-select">
+                        <select name="tinggal" class="form-select" onchange="aturWali()">
                             <option value="Orang Tua">Orang Tua</option>
                             <option value="Wali">Wali</option>
                             <option value="Asrama">Asrama</option>
@@ -324,7 +348,7 @@
                             <option value="Lainnya">Lainnya</option>
                         </select>
                     </div>
-                    <div class="col-md-6"><label><i class="fa-brands fa-whatsapp"></i> No HP Orang Tua (WA Aktif)</label><input type="text" name="hp" class="form-control" placeholder="08xxxxxx"></div>
+                    <div class="col-md-6"><label class="wajib"><i class="fa-brands fa-whatsapp"></i> No HP Orang Tua (WA Aktif)</label><input type="tel" name="hp" class="form-control" placeholder="08xxxxxxxxxx" oninput="this.value=this.value.replace(/[^0-9+]/g,'').slice(0,15)"></div>
                 </div>
             </div>
 
@@ -333,9 +357,9 @@
                 <div class="row">
                     <div class="col-md-6 border-end">
                         <label class="text-primary fw-bold"><i class="fa-solid fa-person"></i> DATA AYAH</label>
-                        <input type="text" name="ayah_nama" id="input_ayah_nama" class="form-control" placeholder="Nama Lengkap Ayah" oninput="this.value = this.value.toUpperCase()">
-                        <input type="number" name="ayah_nik" class="form-control" placeholder="NIK Ayah (16 Digit)" oninput="validasi16Digit(this)">
-                        <input type="number" name="ayah_tahun" class="form-control" placeholder="Tahun Lahir Ayah (4 Digit)" oninput="validasiTahun(this)">
+                        <input type="text" name="ayah_nama" id="input_ayah_nama" class="form-control" placeholder="Nama Lengkap Ayah" data-up="1">
+                        <input type="text" inputmode="numeric" name="ayah_nik" class="form-control" placeholder="NIK Ayah (16 Digit)" oninput="validasi16Digit(this)">
+                        <input type="text" inputmode="numeric" name="ayah_tahun" class="form-control" placeholder="Tahun Lahir Ayah (4 Digit)" oninput="validasiTahun(this)">
                         
                         <label>Pendidikan Ayah</label>
                         <select name="ayah_pendidikan" class="form-select">
@@ -383,9 +407,9 @@
 
                     <div class="col-md-6">
                         <label class="text-danger fw-bold"><i class="fa-solid fa-person-breastfeeding"></i> DATA IBU</label>
-                        <input type="text" name="ibu_nama" class="form-control" placeholder="Nama Lengkap Ibu" oninput="this.value = this.value.toUpperCase()">
-                        <input type="number" name="ibu_nik" class="form-control" placeholder="NIK Ibu (16 Digit)" oninput="validasi16Digit(this)">
-                        <input type="number" name="ibu_tahun" class="form-control" placeholder="Tahun Lahir Ibu (4 Digit)" oninput="validasiTahun(this)">
+                        <input type="text" name="ibu_nama" class="form-control" placeholder="Nama Lengkap Ibu (wajib)" data-up="1">
+                        <input type="text" inputmode="numeric" name="ibu_nik" class="form-control" placeholder="NIK Ibu (16 Digit)" oninput="validasi16Digit(this)">
+                        <input type="text" inputmode="numeric" name="ibu_tahun" class="form-control" placeholder="Tahun Lahir Ibu (4 Digit)" oninput="validasiTahun(this)">
                         
                         <label>Pendidikan Ibu</label>
                         <select name="ibu_pendidikan" class="form-select">
@@ -403,6 +427,12 @@
                         <select name="ibu_kerja" class="form-select">
                             <option value="">-- Pilih Pekerjaan --</option>
                             <option value="Ibu Rumah Tangga">Ibu Rumah Tangga</option>
+                            <option value="Tidak Bekerja">Tidak Bekerja</option>
+                            <option value="Petani">Petani</option>
+                            <option value="Nelayan">Nelayan</option>
+                            <option value="Peternak">Peternak</option>
+                            <option value="Pensiunan">Pensiunan</option>
+                            <option value="TKI">TKI</option>
                             <option value="Guru dan Dosen">Guru dan Dosen</option>
                             <option value="PNS/TNI/Polri">PNS/TNI/Polri</option>
                             <option value="Karyawan Swasta">Karyawan Swasta</option>
@@ -428,12 +458,58 @@
                 </div>
             </div>
 
+            <div class="section-container sec-ortu" id="bagian_wali" hidden>
+                <div class="section-title"><i class="fa-solid fa-user-shield"></i> DATA WALI</div>
+                <div class="row">
+                    <div class="col-md-4"><label class="wajib">Nama Wali</label><input type="text" name="wali_nama" class="form-control" data-up="1"></div>
+                    <div class="col-md-4"><label>NIK Wali (16 Digit)</label><input type="text" inputmode="numeric" name="wali_nik" class="form-control" oninput="validasi16Digit(this)"></div>
+                    <div class="col-md-4"><label>Tahun Lahir Wali</label><input type="text" inputmode="numeric" name="wali_tahun" class="form-control" oninput="validasiTahun(this)"></div>
+                    <div class="col-md-4"><label>Pendidikan Wali</label><select name="wali_pendidikan" class="form-select">
+                            <option value="">-- Pilih Pendidikan --</option>
+                            <option value="SD / Sederajat">SD / Sederajat</option>
+                            <option value="SMP / Sederajat">SMP / Sederajat</option>
+                            <option value="SMA / Sederajat">SMA / Sederajat</option>
+                            <option value="D1 / D2 / D3">D1 / D2 / D3</option>
+                            <option value="D4 / S1">D4 / S1</option>
+                            <option value="S2 / S3">S2 / S3</option>
+                            <option value="Tidak Sekolah">Tidak Sekolah</option>
+                        </select></div>
+                    <div class="col-md-4"><label>Pekerjaan Wali</label><select name="wali_kerja" class="form-select">
+                            <option value="">-- Pilih Pekerjaan --</option>
+                            <option value="Tidak Bekerja">Tidak Bekerja</option>
+                            <option value="Guru dan Dosen">Guru dan Dosen</option>
+                            <option value="Nelayan">Nelayan</option>
+                            <option value="Petani">Petani</option>
+                            <option value="Peternak">Peternak</option>
+                            <option value="PNS/TNI/Polri">PNS/TNI/Polri</option>
+                            <option value="Karyawan Swasta">Karyawan Swasta</option>
+                            <option value="Pedagang">Pedagang</option>
+                            <option value="Wiraswasta">Wiraswasta</option>
+                            <option value="Buruh">Buruh</option>
+                            <option value="Pensiunan">Pensiunan</option>
+                            <option value="TKI">TKI</option>
+                            <option value="Sudah Meninggal">Sudah Meninggal</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select></div>
+                    <div class="col-md-4"><label>Penghasilan Wali</label><select name="wali_gaji" class="form-select">
+                            <option value="">-- Pilih Penghasilan --</option>
+                            <option value="Tidak Berpenghasilan">Tidak Berpenghasilan</option>
+                            <option value="Kurang dari Rp. 500.000">Kurang dari Rp. 500.000</option>
+                            <option value="Rp. 500.000 - Rp. 999.999">Rp. 500.000 - Rp. 999.999</option>
+                            <option value="Rp. 1.000.000 - Rp. 1.999.999">Rp. 1.000.000 - Rp. 1.999.999</option>
+                            <option value="Rp. 2.000.000 - Rp. 4.999.999">Rp. 2.000.000 - Rp. 4.999.999</option>
+                            <option value="Rp. 5.000.000 - Rp. 20.000.000">Rp. 5.000.000 - Rp. 20.000.000</option>
+                            <option value="Lebih dari Rp. 20.000.000">Lebih dari Rp. 20.000.000</option>
+                        </select></div>
+                </div>
+            </div>
+
             <div class="section-container sec-periodik">
                 <div class="section-title"><i class="fa-solid fa-file-medical"></i> III. DATA PERIODIK PESERTA DIDIK</div>
                 <div class="row g-2">
                     <div class="col-md-3">
                         <label><i class="fa-solid fa-school-flag"></i> Masuk Di Kelas</label>
-                        <select name="kelas" id="select_kelas" class="form-select">
+                        <select name="kelas" id="select_kelas" class="form-select" onchange="aturNISN()">
                             <option value="">- Pilih Usia Dulu -</option>
                         </select>
                     </div>
@@ -442,11 +518,11 @@
                     <div class="col-md-3"><label><i class="fa-solid fa-tape"></i> Lingkar Kepala (cm)</label><input type="number" name="lingkar_kepala" class="form-control" placeholder="0"></div>
                     
                     <div class="col-md-4"><label><i class="fa-solid fa-people-roof"></i> Jumlah Saudara Kandung</label><input type="number" name="saudara" class="form-control" placeholder="0"></div>
-                    <div class="col-md-4"><label><i class="fa-solid fa-icons"></i> Hobi</label><input type="text" name="hobi" class="form-control" placeholder="Hobi Anak" oninput="this.value = this.value.toUpperCase()"></div>
-                    <div class="col-md-4"><label><i class="fa-solid fa-user-astronaut"></i> Cita-Cita</label><input type="text" name="cita_cita" class="form-control" placeholder="Cita-cita Anak" oninput="this.value = this.value.toUpperCase()"></div>
+                    <div class="col-md-4"><label><i class="fa-solid fa-icons"></i> Hobi</label><input type="text" name="hobi" class="form-control" placeholder="Hobi Anak" data-up="1"></div>
+                    <div class="col-md-4"><label><i class="fa-solid fa-user-astronaut"></i> Cita-Cita</label><input type="text" name="cita_cita" class="form-control" placeholder="Cita-cita Anak" data-up="1"></div>
                     
                     <div class="col-md-6">
-                        <label><i class="fa-solid fa-route"></i> Jarak ke Sekolah</label>
+                        <label class="wajib"><i class="fa-solid fa-route"></i> Jarak ke Sekolah</label>
                         <select name="jarak" class="form-select" required>
                             <option value="">-- Pilih Jarak --</option>
                             <option value="Kurang dari 1 km">Kurang dari 1 km</option>
@@ -475,7 +551,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label><i class="fa-solid fa-city"></i> Kota/Tempat Tanda Tangan</label>
-                        <input type="text" name="kota_ttd" id="input_kota_ttd" class="form-control" placeholder="Contoh: Babelan" value="Babelan" oninput="this.value = this.value.toUpperCase()">
+                        <input type="text" name="kota_ttd" id="input_kota_ttd" class="form-control" placeholder="Contoh: Babelan" value="Babelan">
                     </div>
                     <div class="col-md-6">
                         <label><i class="fa-solid fa-calendar-check"></i> Tanggal Tanda Tangan</label>
@@ -484,12 +560,15 @@
                 </div>
             </div>
 
-            <button type="button" id="btn_simpan" class="btn-simpan shadow" onclick="prosesCetak()"><i class="fa-solid fa-print"></i> CETAK / SAVE PDF FORMULIR (F4)</button>
+            <button type="button" id="btn_simpan" class="btn-simpan shadow" onclick="prosesSimpan()"><i class="fa-solid fa-floppy-disk"></i> SIMPAN &amp; CETAK FORMULIR (F4)</button>
+            <div id="pesan_status" class="alert d-none" role="status"></div>
+            <button type="button" class="btn btn-outline-secondary w-100" onclick="formulirBaru()"><i class="fa-solid fa-rotate-left"></i> ISI FORMULIR UNTUK ANAK LAIN</button>
+            </fieldset>
         </form>
     </div>
 
     <div class="app-footer no-print">
-        <p>&copy; 2026 <strong id="footer_nama_sekolah">SDN MUARA BAKTI 01</strong>. All Rights Reserved.<br>
+        <p>&copy; <span id="footer_tahun">2026</span> <strong id="footer_nama_sekolah">SDN MUARA BAKTI 01</strong>. All Rights Reserved.<br>
         <small>Developed by Rohiman Supriyadi</small></p>
     </div>
 </div>
@@ -497,7 +576,7 @@
 <div id="print-area">
     
     <div class="page-container">
-        <img src="https://rohimansupriyadi82-cmd.github.io/Formulir_SPMB/tutwuri.png" class="watermark-logo" alt="Watermark">
+        <img src="tutwuri.png" class="watermark-logo" alt="Watermark">
         
         <div class="header-dapodik-wrapper">
             <div class="logo-dapodik-container">
@@ -511,27 +590,30 @@
             </div>
             
             <div class="ribbon-sekolah" id="print_ribbon_sekolah">
-                S D N   M U A R A   B A K T I   0 2
+                SDN MUARA BAKTI 01
             </div><br>
             
             <div class="title-hitam">
                 FORMULIR PESERTA DIDIK BARU / PINDAHAN
             </div>
             <div class="print-tahun-pelajaran">
-                TAHUN PELAJARAN <span id="p_tahun_pelajaran">2026/2027</span>
+                TAHUN PELAJARAN <span id="p_tahun_pelajaran"></span>
             </div>
         </div>
 
         <div class="row-tgl-nis">
-            <div>Tanggal Pendaftaran : &nbsp;&nbsp;<span id="p_tgl_daftar" style="border: 1px solid #999; padding: 2px 10px;"></span></div>
+            <div>Tanggal Pendaftaran : &nbsp;&nbsp;<span id="p_tgl_daftar" style="border: 1px solid #999; padding: 2px 10px;"></span><br>
+                <span style="display:inline-block; margin-top:5px;">No. Pendaftaran : <b id="p_nomor"></b></span></div>
             <div style="text-align: right;">
                 <span class="nis-box">USIA : <span id="p_usia_validasi" style="text-decoration: underline;">________________________</span></span>
-                <span class="sub-nis">(Hasil Validasi Per 1 Juli)</span>
+                <span class="sub-nis">(Per <span id="p_acuan">1 Juli</span>)</span>
             </div>
         </div>
 
         <div class="section-print-purple">Data Pribadi Peserta Didik</div>
         <table class="table-print">
+            <tr><td class="t-lbl">Mendaftar Di Kelas</td><td class="t-cln">:</td><td class="t-val" id="p_kelas"></td></tr>
+            <tr><td class="t-lbl">Asal Sekolah</td><td class="t-cln">:</td><td class="t-val" id="p_asal"></td></tr>
             <tr><td class="t-lbl">Nama Lengkap</td><td class="t-cln">:</td><td class="t-val" id="p_nama"></td></tr>
             <tr><td class="t-lbl">Jenis Kelamin</td><td class="t-cln">:</td><td class="t-val" id="p_jk"></td></tr>
             <tr><td class="t-lbl">Nomor Induk Siswa Nasional (NISN)</td><td class="t-cln">:</td><td class="t-val" id="p_nisn"></td></tr>
@@ -577,16 +659,16 @@
     <div class="page-break"></div>
 
     <div class="page-container">
-        <img src="https://rohimansupriyadi82-cmd.github.io/Formulir_SPMB/tutwuri.png" class="watermark-logo" alt="Watermark">
+        <img src="tutwuri.png" class="watermark-logo" alt="Watermark">
         
         <div class="section-print-green" style="margin-top: 10px;">Data Wali ( Di Isi Jika Tinggal Dengan Wali )</div>
         <table class="table-print">
-            <tr><td class="t-lbl">Nama Wali</td><td class="t-cln">:</td><td class="t-val">&nbsp;</td></tr>
-            <tr><td class="t-lbl">Nomor Induk Kependudukan / NIK</td><td class="t-cln">:</td><td class="t-val">&nbsp;</td></tr>
-            <tr><td class="t-lbl">Tahun Lahir</td><td class="t-cln">:</td><td class="t-val">&nbsp;</td></tr>
-            <tr><td class="t-lbl">Pendidikan</td><td class="t-cln">:</td><td class="t-val">&nbsp;</td></tr>
-            <tr><td class="t-lbl">Pekerjaan Wali</td><td class="t-cln">:</td><td class="t-val">&nbsp;</td></tr>
-            <tr><td class="t-lbl">Penghasilan Wali</td><td class="t-cln">:</td><td class="t-val">&nbsp;</td></tr>
+            <tr><td class="t-lbl">Nama Wali</td><td class="t-cln">:</td><td class="t-val" id="p_wali_nama">&nbsp;</td></tr>
+            <tr><td class="t-lbl">Nomor Induk Kependudukan / NIK</td><td class="t-cln">:</td><td class="t-val" id="p_wali_nik">&nbsp;</td></tr>
+            <tr><td class="t-lbl">Tahun Lahir</td><td class="t-cln">:</td><td class="t-val" id="p_wali_tahun">&nbsp;</td></tr>
+            <tr><td class="t-lbl">Pendidikan</td><td class="t-cln">:</td><td class="t-val" id="p_wali_pend">&nbsp;</td></tr>
+            <tr><td class="t-lbl">Pekerjaan Wali</td><td class="t-cln">:</td><td class="t-val" id="p_wali_kerja">&nbsp;</td></tr>
+            <tr><td class="t-lbl">Penghasilan Wali</td><td class="t-cln">:</td><td class="t-val" id="p_wali_gaji">&nbsp;</td></tr>
         </table>
 
         <div class="section-print-blue">Data Periodik Peserta Didik</div>
@@ -627,8 +709,8 @@
 
         <div class="signature-wrapper">
             <div class="signature-box">
-                <span id="p_kota_ttd_print">Babelan</span>, <span id="p_tgl_ttd_print">......................................... 2026</span><br>
-                Wali Murid
+                <span id="p_kota_ttd_print"></span>, <span id="p_tgl_ttd_print">......................................... 2026</span><br>
+                Orang Tua / Wali Murid
                 <br><br><br><br><br>
                 <span class="garis-bawah-tebal" id="p_ttd_nama"></span>
             </div>
@@ -638,10 +720,10 @@
         <ol class="catatan-list">
             <li>Lampirkan Fotocopy KK & Fotocopy KTP Orang Tua</li>
             <li>Lampirkan Fotocopy Akte Kelahiran ( Jika ada )</li>
-            <li>Tulislah Formulir <strong><em>PPDB</em></strong> ini dengan <strong><em>TULISAN</em></strong> yang Jelas<br>
-                ( untuk memudahkan Pengenterian di <strong><em>Aplikasi DAPODIK</em></strong> )</li>
+            <li>Tulislah Formulir <strong><em>SPMB</em></strong> ini dengan <strong><em>TULISAN</em></strong> yang Jelas<br>
+                ( untuk memudahkan pengentrian di <strong><em>Aplikasi DAPODIK</em></strong> )</li>
             <li>Jika berasal dari <strong><em>TK / KB</em></strong> agar melampirkan Fotocopy <strong><em>IJAZAH</em></strong></li>
-            <li>Susunlah Berkas-berkas tersebut lalu di streples dijadikan satu kemudian masukan kedalam Map Pendaftaran</li>
+            <li>Susunlah Berkas-berkas tersebut lalu distreples dijadikan satu kemudian dimasukkan ke dalam Map Pendaftaran</li>
         </ol>
 
         <div class="terima-kasih-img">
@@ -651,279 +733,280 @@
 </div>
 
 <script>
-    // Fitur Update Nama Sekolah di Header & Ribbon Print
+    // ====================== PENGATURAN (cukup ubah bagian ini) ======================
+    const CONFIG = {
+        SCRIPT_URL: "",                       // tempel URL Web App Apps Script (berakhiran /exec)
+        NAMA_SEKOLAH: "SDN MUARA BAKTI 01",
+        NISN_WAJIB_UNTUK_SD: true             // wajib NISN bila masuk SD dari TK/RA/PAUD atau pindahan
+    };
+    // ================================================================================
+
+    const $ = (id) => document.getElementById(id);
+    const form = $('formPendaftaran');
+    const F = (nama) => form.elements.namedItem(nama);
+    const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    let usia = null;                 // {th, bl, hr}
+    let idKirim = buatId();          // penanda agar perbaikan data tidak membuat baris ganda
+    let nomorDaftar = "";
+
+    function buatId() { return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12); }
+
+    // Tahun awal ajaran yang sedang dibuka: Juli ke atas = tahun depan
+    function tahunDefault() {
+        const d = new Date();
+        return d.getMonth() >= 6 ? d.getFullYear() + 1 : d.getFullYear();
+    }
+    function tahunAwal() { return parseInt($('input_tahun_pelajaran').value, 10); }
+
+    function isiPilihanTahun() {
+        const def = tahunDefault(), sel = $('input_tahun_pelajaran');
+        sel.innerHTML = "";
+        for (let y = Math.min(def, 2027) - 1; y <= def + 5; y++) {
+            sel.add(new Option(y + "/" + (y + 1), y + "/" + (y + 1), y === def, y === def));
+        }
+    }
+
+    function gantiTahun() {
+        const tp = $('input_tahun_pelajaran').value;
+        $('web_tahun_pelajaran').innerText = tp;
+        $('p_tahun_pelajaran').innerText = tp;
+        $('footer_tahun').innerText = tahunAwal();
+        $('label_acuan').innerText = "1 Juli " + tahunAwal();
+        $('p_acuan').innerText = "1 Juli " + tahunAwal();
+        sinkronUsia();
+    }
+
     function updateNamaSekolah() {
-        let nama = document.getElementById("nama_sekolah").value.toUpperCase();
-        
-        document.title = "Aplikasi SPMB 2026 - " + nama;
-        document.getElementById("web_nama_sekolah").innerHTML = '<i class="fa-solid fa-school"></i> ' + nama;
-        document.getElementById("footer_nama_sekolah").innerText = nama;
-        document.getElementById("print_ribbon_sekolah").innerText = nama.split('').join(' ');
+        const nama = $('nama_sekolah').value.toUpperCase();
+        document.title = "Aplikasi SPMB - " + nama;
+        $('web_nama_sekolah').innerHTML = '<i class="fa-solid fa-school"></i> ';
+        $('web_nama_sekolah').append(nama);
+        $('footer_nama_sekolah').innerText = nama;
+        $('print_ribbon_sekolah').innerText = nama;
     }
 
-    // Fitur Validasi Input Otomatis 16 Digit (Untuk NIK dan No KK)
-    function validasi16Digit(el) {
-        el.value = el.value.replace(/[^0-9]/g, '');
-        if (el.value.length > 16) {
-            el.value = el.value.slice(0, 16);
-        }
-        if (el.value !== "" && el.value.length !== 16) {
-            el.style.border = "2px solid #dc3545"; // Merah
-        } else {
-            el.style.border = ""; // Normal
-        }
+    // Usia tepat pada tanggal 1 Juli tahun ajaran (tahun, bulan, hari)
+    function hitungUsia(iso, tahun) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const acuan = Date.UTC(tahun, 6, 1);
+        let total = (tahun - y) * 12 + (7 - m);
+        if (d > 1) total--;                       // bulan terakhir belum genap
+        const hariAkhir = new Date(Date.UTC(y, m - 1 + total + 1, 0)).getUTCDate();
+        const jangkar = Date.UTC(y, m - 1 + total, Math.min(d, hariAkhir));
+        return { th: Math.floor(total / 12), bl: total % 12, hr: Math.round((acuan - jangkar) / 86400000) };
     }
 
-    // Fitur Pembatas Input Sederhana
-    function limitInput(el) { 
-        if (el.value.length > el.maxLength) el.value = el.value.slice(0, el.maxLength); 
-    }
-
-    // Validasi NISN (Maksimal 10 Digit)
-    function validasiNISN(el) {
-        el.value = el.value.replace(/[^0-9]/g, '');
-        if (el.value.length > 10) {
-            el.value = el.value.slice(0, 10);
-        }
-        if (el.value !== "" && el.value.length !== 10) {
-            el.style.border = "2px solid #dc3545"; 
-        } else {
-            el.style.border = ""; 
-        }
-    }
-
-    // Validasi Real-time 4 Digit Angka pada Tahun Lahir Ortua
-    function validasiTahun(el) {
-        el.value = el.value.replace(/[^0-9]/g, '');
-        
-        if (el.value.length > 4) {
-            el.value = el.value.slice(0, 4);
-        }
-        
-        if (el.value.startsWith('0')) {
-            el.value = el.value.replace(/^0+/, '');
-        }
-        
-        if (el.value !== "" && el.value.length < 4) {
-            el.style.border = "2px solid #dc3545"; 
-        } else {
-            el.style.border = ""; 
-        }
-    }
-
+    // Aturan Permendikdasmen No. 3 Tahun 2025
     function sinkronUsia() {
-        let tgl = document.getElementById("input_cek_tgl").value;
-        if(!tgl) return;
-        
-        let birthDate = new Date(tgl);
-        let targetDate = new Date("2026-07-01");
+        const iso = $('input_cek_tgl').value;
+        const badge = $('ket_status');
+        const tahun = tahunAwal();
+        usia = null;
+        const sah = iso && +iso.slice(0, 4) >= 1990 && +iso.slice(0, 4) <= tahun;
+        if (sah) usia = hitungUsia(iso, tahun);
+        F('tgl_lahir').value = sah ? iso : "";
 
-        let years = targetDate.getFullYear() - birthDate.getFullYear();
-        let months = targetDate.getMonth() - birthDate.getMonth();
-        let days = targetDate.getDate() - birthDate.getDate();
+        let ket = "Masukkan Tanggal Lahir", warna = "bg-secondary";
+        if (usia) {
+            const bulan = usia.th * 12 + usia.bl;
+            if (bulan < 48)      { ket = "BELUM CUKUP USIA (minimal 4 tahun per 1 Juli " + tahun + ")"; warna = "bg-danger"; }
+            else if (bulan < 60) { ket = "MEMENUHI KRITERIA TK A"; warna = "bg-info text-dark"; }
+            else if (bulan < 66) { ket = "MEMENUHI KRITERIA TK B"; warna = "bg-info text-dark"; }
+            else if (bulan < 72) { ket = "TK B. Bisa SD hanya jika ada rekomendasi psikolog (cerdas/berbakat istimewa & siap psikis)"; warna = "bg-warning text-dark"; }
+            else if (bulan < 84) { ket = "MEMENUHI SYARAT SD"; warna = "bg-primary"; }
+            else                 { ket = "USIA PRIORITAS SD"; warna = "bg-success"; }
+        }
+        $('hasil_hitung').innerText = usia ? usia.th + " Thn, " + usia.bl + " Bln, " + usia.hr + " Hr" : "-";
+        badge.className = "badge p-2 w-100 text-wrap " + warna;
+        badge.innerText = ket;
+        $('area_isian').disabled = !(usia && usia.th >= 4);
+        perbaruiKelas();
+    }
 
-        if (days < 0) {
-            months--;
-            let lastMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);
-            days += lastMonth.getDate();
+    function daftarKelas() {
+        if (!usia || usia.th < 4) return [];
+        const bulan = usia.th * 12 + usia.bl;
+        if (F('jenis_daftar').value === "Pindahan") {
+            if (bulan < 60) return ["TK A"];
+            if (bulan < 66) return ["TK B", "TK A"];
+            return (bulan < 72 ? ["TK B"] : []).concat([1,2,3,4,5,6].map(k => "Kelas " + k));
         }
-        if (months < 0) {
-            years--;
-            months += 12;
-        }
-        
-        let textUsia = years + " Thn, " + months + " Bln, " + days + " Hr";
-        document.getElementById("hasil_hitung").innerText = textUsia;
-        document.getElementById("tgl_asli").value = tgl;
-        
-        let k = "";
-        let formEl = document.getElementById("formPendaftaran");
-        let statusBadge = document.getElementById("ket_status");
-        let selectKelas = document.getElementById("select_kelas");
+        if (bulan < 60) return ["TK A"];
+        if (bulan < 66) return ["TK B"];
+        if (bulan < 72) return ["TK B", "Kelas 1"];
+        return ["Kelas 1"];
+    }
 
-        // Logika Usia & Kelas (TK A, TK B, Kelas 1)
-        if (years >= 6) {
-            k = years >= 7 ? "USIA PRIORITAS SD" : "MEMENUHI SYARAT SD";
-            statusBadge.className = "badge p-2 w-100 mt-1 " + (years >= 7 ? "bg-success" : "bg-primary");
-            formEl.classList.remove("locked-form");
-            selectKelas.innerHTML = '<option value="Kelas 1" selected>Kelas 1</option><option value="TK A">TK A</option><option value="TK B">TK B</option>';
-        } else if (years == 5) {
-            k = "MASUK KRITERIA TK B";
-            statusBadge.className = "badge p-2 w-100 mt-1 bg-info text-dark";
-            formEl.classList.remove("locked-form");
-            selectKelas.innerHTML = '<option value="TK A">TK A</option><option value="TK B" selected>TK B</option><option value="Kelas 1">Kelas 1</option>';
-        } else if (years == 4) {
-            k = "MASUK KRITERIA TK A";
-            statusBadge.className = "badge p-2 w-100 mt-1 bg-info text-dark";
-            formEl.classList.remove("locked-form");
-            selectKelas.innerHTML = '<option value="TK A" selected>TK A</option><option value="TK B">TK B</option><option value="Kelas 1">Kelas 1</option>';
-        } else {
-            k = "BELUM CUKUP USIA TK/SD";
-            statusBadge.className = "badge p-2 w-100 mt-1 bg-danger";
-            formEl.classList.add("locked-form");
-            selectKelas.innerHTML = '<option value="">Belum Cukup Usia</option>';
-            alert("Maaf, usia anak belum mencukupi untuk jenjang TK maupun SD (Minimal usia 4 tahun per 1 Juli 2026).");
+    function perbaruiKelas() {
+        const sel = $('select_kelas'), lama = sel.value, pilihan = daftarKelas();
+        sel.innerHTML = "";
+        if (!pilihan.length) sel.add(new Option("- Pilih Usia Dulu -", ""));
+        pilihan.forEach(k => sel.add(new Option(k, k)));
+        if (pilihan.includes(lama)) sel.value = lama;
+        aturNISN();
+    }
+
+    function nisnWajib() {
+        return CONFIG.NISN_WAJIB_UNTUK_SD && $('select_kelas').value.startsWith("Kelas") &&
+            (F('asal').value === "TK/RA/PAUD" || F('jenis_daftar').value === "Pindahan");
+    }
+    function aturNISN() { $('label_nisn').classList.toggle('wajib', nisnWajib()); }
+    function aturWali() { $('bagian_wali').hidden = F('tinggal').value !== "Wali"; }
+
+    function tandai(el, salah) { el.style.border = salah ? "2px solid #dc3545" : ""; }
+    function hanyaAngka(el, n) { el.value = el.value.replace(/[^0-9]/g, '').slice(0, n); tandai(el, el.value !== "" && el.value.length !== n); }
+    function validasi16Digit(el) { hanyaAngka(el, 16); }
+    function validasiNISN(el) { hanyaAngka(el, 10); }
+    function validasiTahun(el) { hanyaAngka(el, 4); }
+
+    // Huruf besar otomatis tanpa memindahkan kursor
+    form.addEventListener('input', (e) => {
+        const el = e.target;
+        if (el.name === 'kode_pos') el.value = el.value.replace(/[^0-9]/g, '').slice(0, 5);
+        if (el.dataset.up || el.classList.contains('up')) {
+            const a = el.selectionStart, b = el.selectionEnd;
+            el.value = el.value.toUpperCase();
+            el.setSelectionRange(a, b);
         }
-        
-        statusBadge.innerText = k;
-        document.getElementById("hidden_ket_usia").value = k + " (" + textUsia + ")";
+    });
+
+    function periksa() {
+        const v = (n) => F(n).value.trim();
+        const wajib = [["asal","Asal Sebelumnya"],["nama","Nama Lengkap"],["jk","Jenis Kelamin"],["tempat_lahir","Tempat Lahir"],
+            ["agama","Agama"],["alamat","Alamat Rumah"],["desa","Desa/Kelurahan"],["kecamatan","Kecamatan"],["kabupaten","Kabupaten"],
+            ["provinsi","Provinsi"],["hp","No HP Orang Tua"],["ibu_nama","Nama Ibu"],["jarak","Jarak ke Sekolah"]];
+        for (const [n, label] of wajib) if (!v(n)) return [n, label + " wajib diisi."];
+        if (!$('nama_sekolah').value.trim()) return [null, "Nama Sekolah Tujuan wajib diisi."];
+        if (v('nik').length !== 16) return ["nik", "NIK Siswa harus tepat 16 digit."];
+        if (v('no_kk').length !== 16) return ["no_kk", "No. KK harus tepat 16 digit."];
+        if (v('nik') === v('no_kk')) return ["nik", "NIK Siswa dan No. KK tidak boleh sama."];
+        if (nisnWajib() && !v('nisn')) return ["nisn", "NISN wajib diisi untuk masuk SD dari TK/RA/PAUD atau pindahan."];
+        if (v('nisn') && v('nisn').length !== 10) return ["nisn", "NISN harus tepat 10 digit."];
+        if (F('jenis_daftar').value === "Pindahan" && !v('sekolah_asal')) return ["sekolah_asal", "Nama Sekolah Asal wajib diisi untuk pindahan."];
+        if (!/^(\+62|62|0)8\d{7,12}$/.test(v('hp'))) return ["hp", "No HP tidak valid. Contoh: 081234567890."];
+        if (F('tinggal').value === "Wali" && !v('wali_nama')) return ["wali_nama", "Nama Wali wajib diisi."];
+        for (const p of ['ayah','ibu','wali']) {
+            if (p === 'wali' && F('tinggal').value !== "Wali") continue;
+            const nik = v(p + '_nik'), th = v(p + '_tahun');
+            if (nik && nik.length !== 16) return [p + '_nik', "NIK " + p + " harus 16 digit."];
+            if (th && (th.length !== 4 || +th < 1920 || +th > new Date().getFullYear() - 15)) return [p + '_tahun', "Tahun lahir " + p + " tidak wajar."];
+        }
+        return null;
+    }
+
+    function ambilData() {
+        const data = {};
+        for (const el of form.elements) if (el.name) data[el.name] = el.value.trim();
+        if (data.tinggal !== "Wali") Object.keys(data).filter(k => k.startsWith('wali_')).forEach(k => data[k] = "");
+        data.tahun_pelajaran = $('input_tahun_pelajaran').value;
+        data.sekolah = $('nama_sekolah').value.trim().toUpperCase();
+        data.id_kirim = idKirim;
+        return data;
+    }
+
+    function pesan(teks, jenis) {
+        const el = $('pesan_status');
+        el.className = "alert alert-" + jenis;
+        el.innerText = teks;
+    }
+
+    async function prosesSimpan() {
+        const salah = periksa();
+        if (salah) {
+            alert("⚠️ " + salah[1]);
+            const el = salah[0] && F(salah[0]);
+            if (el) { el.focus(); tandai(el, true); el.addEventListener('input', () => tandai(el, false), { once: true }); }
+            return;
+        }
+        if (!CONFIG.SCRIPT_URL) {
+            pesan("Spreadsheet belum terhubung (SCRIPT_URL kosong). Formulir hanya dicetak, data TIDAK tersimpan.", "warning");
+            nomorDaftar = "";
+            return cetak();
+        }
+        const btn = $('btn_simpan'), isiAwal = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Menyimpan data...';
+        const batas = new AbortController(), timer = setTimeout(() => batas.abort(), 45000);
+        try {
+            // tanpa header Content-Type agar Apps Script tidak terkena blokir CORS
+            const res = await fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify(ambilData()), signal: batas.signal });
+            const hasil = await res.json();
+            if (!hasil.ok) {
+                pesan("Data tidak tersimpan: " + hasil.pesan, "danger");
+                alert("⚠️ " + hasil.pesan);
+                return;
+            }
+            nomorDaftar = hasil.nomor;
+            pesan((hasil.diperbarui ? "Data berhasil diperbarui. " : "Data berhasil disimpan. ") + "No. Pendaftaran: " + hasil.nomor, "success");
+            cetak();
+        } catch (e) {
+            pesan("Gagal menghubungi spreadsheet. Periksa internet lalu klik Simpan lagi (tidak akan tercatat ganda).", "danger");
+        } finally {
+            clearTimeout(timer);
+            btn.disabled = false;
+            btn.innerHTML = isiAwal;
+        }
+    }
+
+    function tglPanjang(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return d + " " + BULAN[m - 1] + " " + y;
     }
 
     function mappingDataKePrint() {
-        const form = document.getElementById('formPendaftaran');
-        
-        const tglSekarang = new Date().toLocaleDateString('id-ID', {day: '2-digit', month: '2-digit', year: 'numeric'});
-        document.getElementById('p_tgl_daftar').innerText = tglSekarang.replace(/\//g, " - ");
-
-        document.getElementById('p_tahun_pelajaran').innerText = document.getElementById('input_tahun_pelajaran').value;
-        
-        let usiaCetak = document.getElementById('hasil_hitung').innerText;
-        document.getElementById('p_usia_validasi').innerText = (usiaCetak !== "0 Thn, 0 Bln, 0 Hr") ? usiaCetak : "________________________";
-
-        // Data Anak
-        document.getElementById('p_nama').innerText = form.nama.value;
-        document.getElementById('p_jk').innerText = form.jk.value || "..................";
-        document.getElementById('p_nisn').innerText = form.nisn.value;
-        document.getElementById('p_nik').innerText = form.nik.value;
-        document.getElementById('p_kk').innerText = form.no_kk.value;
-        
-        let tempat = form.tempat_lahir.value.toUpperCase();
-        let formatTglLahir = "";
-        if(form.tgl_lahir.value) {
-            let d = new Date(form.tgl_lahir.value);
-            let day = String(d.getDate()).padStart(2, '0');
-            let month = String(d.getMonth() + 1).padStart(2, '0');
-            let year = d.getFullYear();
-            formatTglLahir = `${day}/${month}/${year}`;
-        }
-        let separator = (tempat && formatTglLahir) ? " / " : "";
-        document.getElementById('p_ttl').innerText = tempat + separator + formatTglLahir;
-        
-        document.getElementById('p_akte').innerText = form.no_akte.value;
-        document.getElementById('p_agama').innerText = form.agama.value || "..................";
-        document.getElementById('p_alamat').innerText = form.alamat.value;
-        document.getElementById('p_desa').innerText = form.desa.value;
-        document.getElementById('p_kecamatan').innerText = form.kecamatan.value;
-        document.getElementById('p_kabupaten').innerText = form.kabupaten.value;
-        document.getElementById('p_provinsi').innerText = form.provinsi.value;
-        document.getElementById('p_kodepos').innerText = form.kode_pos.value;
-        document.getElementById('p_tinggal').innerText = form.tinggal.value || "..................";
-        document.getElementById('p_transport').innerText = form.transportasi.value || "..................";
-        document.getElementById('p_anak_ke').innerText = form.anak_ke.value;
-        document.getElementById('p_pkh').innerText = form.pkh.value || "..................";
-        document.getElementById('p_hp').innerText = form.hp.value;
-
-        // Data Ayah
-        document.getElementById('p_ayah_nama').innerText = form.ayah_nama.value;
-        document.getElementById('p_ayah_nik').innerText = form.ayah_nik.value;
-        document.getElementById('p_ayah_tahun').innerText = form.ayah_tahun.value;
-        document.getElementById('p_ayah_pend').innerText = form.ayah_pendidikan.value || "..................";
-        document.getElementById('p_ayah_kerja').innerText = form.ayah_kerja.value || "..................";
-        document.getElementById('p_ayah_gaji').innerText = form.ayah_gaji.value || "..................";
-
-        // Data Ibu
-        document.getElementById('p_ibu_nama').innerText = form.ibu_nama.value;
-        document.getElementById('p_ibu_nik').innerText = form.ibu_nik.value;
-        document.getElementById('p_ibu_tahun').innerText = form.ibu_tahun.value;
-        document.getElementById('p_ibu_pend').innerText = form.ibu_pendidikan.value || "..................";
-        document.getElementById('p_ibu_kerja').innerText = form.ibu_kerja.value || "..................";
-        document.getElementById('p_ibu_gaji').innerText = form.ibu_gaji.value || "..................";
-
-        // Data Periodik
-        document.getElementById('p_tb').innerText = form.tb.value || ".....";
-        document.getElementById('p_bb').innerText = form.bb.value || ".....";
-        document.getElementById('p_lingkar_kepala').innerText = form.lingkar_kepala.value || ".....";
-        document.getElementById('p_jarak').innerText = form.jarak.value || "..................";
-        document.getElementById('p_waktu').innerText = form.waktu_tempuh.value || "..................";
-        document.getElementById('p_saudara').innerText = form.saudara.value || ".....";
-        document.getElementById('p_hobi').innerText = form.hobi.value || ".....";
-        document.getElementById('p_cita_cita').innerText = form.cita_cita.value || ".....";
-
-        // Titimangsa & Tanda Tangan (RATA TENGAH & TANGGAL DINAMIS)
-        let kotaTtd = document.getElementById('input_kota_ttd').value || "BABELAN";
-        let tglTtdInput = document.getElementById('input_tgl_ttd').value;
-        let tglTtdFormat = "......................................... 2026";
-        if(tglTtdInput) {
-            let d = new Date(tglTtdInput);
-            let monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-            tglTtdFormat = d.getDate() + " " + monthNames[d.getMonth()] + " " + d.getFullYear();
-        }
-        
-        kotaTtd = kotaTtd.charAt(0).toUpperCase() + kotaTtd.slice(1).toLowerCase();
-        
-        document.getElementById('p_kota_ttd_print').innerText = kotaTtd;
-        document.getElementById('p_tgl_ttd_print').innerText = tglTtdFormat;
-
-        let namaOrtu = form.ayah_nama.value || form.ibu_nama.value;
-        document.getElementById('p_ttd_nama').innerText = namaOrtu ? namaOrtu.toUpperCase() : "........................................";
+        const d = ambilData();
+        const isi = (id, teks, kosong = "") => $(id).innerText = teks || kosong;
+        isi('p_tgl_daftar', new Date().toLocaleDateString('id-ID', {day:'2-digit', month:'2-digit', year:'numeric'}).replace(/\//g, " - "));
+        isi('p_nomor', nomorDaftar, "....................");
+        isi('p_usia_validasi', $('hasil_hitung').innerText);
+        isi('p_kelas', d.kelas);
+        isi('p_asal', [d.asal, d.sekolah_asal].filter(Boolean).join(" - "));
+        ['nama','jk','nisn','nik','agama','alamat','desa','kecamatan','kabupaten','provinsi','tinggal','anak_ke','pkh','hp'].forEach(n => isi('p_' + n, d[n]));
+        isi('p_kk', d.no_kk); isi('p_akte', d.no_akte); isi('p_kodepos', d.kode_pos); isi('p_transport', d.transportasi);
+        isi('p_ttl', d.tempat_lahir + " / " + d.tgl_lahir.split('-').reverse().join('/'));
+        ['ayah','ibu','wali'].forEach(p => {
+            const kosong = p === 'wali' ? "\u00a0" : "..................";
+            isi(`p_${p}_nama`, d[p + '_nama'], kosong); isi(`p_${p}_nik`, d[p + '_nik'], kosong); isi(`p_${p}_tahun`, d[p + '_tahun'], kosong);
+            isi(`p_${p}_pend`, d[p + '_pendidikan'], kosong); isi(`p_${p}_kerja`, d[p + '_kerja'], kosong); isi(`p_${p}_gaji`, d[p + '_gaji'], kosong);
+        });
+        ['tb','bb','lingkar_kepala','saudara','hobi','cita_cita'].forEach(n => isi('p_' + n, d[n], "....."));
+        isi('p_jarak', d.jarak); isi('p_waktu', d.waktu_tempuh, "..................");
+        const kota = (d.kota_ttd || "Babelan").toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+        isi('p_kota_ttd_print', kota);
+        isi('p_tgl_ttd_print', d.tgl_ttd ? tglPanjang(d.tgl_ttd) : "");
+        const ayahAda = d.ayah_nama && d.ayah_kerja !== "Sudah Meninggal";
+        isi('p_ttd_nama', d.tinggal === "Wali" ? d.wali_nama : (ayahAda ? d.ayah_nama : d.ibu_nama));
     }
 
-    // FUNGSI PROSES CETAK TANPA MENGIRIM KE SPREADSHEET
-    function prosesCetak() {
-        const form = document.getElementById('formPendaftaran');
-        const btn = document.getElementById('btn_simpan');
-        
-        // Pengecekan Wajib Nama
-        if(!form.nama.value) { 
-            alert("⚠️ Nama Lengkap wajib diisi!"); 
-            form.nama.focus();
-            return; 
-        }
-
-        // Pengecekan Wajib 16 Digit NIK Siswa
-        if(form.nik.value.length !== 16) {
-            alert("⚠️ NIK Siswa tidak valid! Harus berjumlah tepat 16 digit angka. Silakan lengkapi terlebih dahulu.");
-            form.nik.focus();
-            return;
-        }
-
-        // Pengecekan Wajib 16 Digit No KK
-        if(form.no_kk.value.length !== 16) {
-            alert("⚠️ No. Kartu Keluarga (KK) tidak valid! Harus berjumlah tepat 16 digit angka.");
-            form.no_kk.focus();
-            return;
-        }
-
-        // Pengecekan Keamanan: NIK dan KK Tidak Boleh Sama
-        if(form.nik.value === form.no_kk.value) {
-            alert("⚠️ Kesalahan Data: NIK Siswa dan No. Kartu Keluarga (KK) tidak boleh sama! Silakan periksa kembali ketikan Anda.");
-            form.nik.focus();
-            return;
-        }
-
-        // Pengecekan NISN (Opsional, tapi jika diisi wajib 10 digit)
-        if(form.nisn.value !== "" && form.nisn.value.length !== 10) {
-            alert("⚠️ Jika NISN diisi, maka harus berjumlah tepat 10 digit angka!");
-            form.nisn.focus();
-            return;
-        }
-
-        // Pengecekan Validasi Tahun Lahir Orang Tua
-        if(form.ayah_tahun.value !== "" && form.ayah_tahun.value.length !== 4) {
-            alert("⚠️ Tahun Lahir Ayah tidak valid! Pastikan terisi 4 digit angka (Contoh: 1985).");
-            form.ayah_tahun.focus();
-            return;
-        }
-        if(form.ibu_tahun.value !== "" && form.ibu_tahun.value.length !== 4) {
-            alert("⚠️ Tahun Lahir Ibu tidak valid! Pastikan terisi 4 digit angka (Contoh: 1990).");
-            form.ibu_tahun.focus();
-            return;
-        }
-        
-        // Memasukkan data dari form ke template cetak
+    function cetak() {
         mappingDataKePrint();
+        window.print();
+    }
 
-        // Mengubah teks tombol agar lebih relevan (hanya update visual tanpa menghapus data di form)
-        btn.innerHTML = '<i class="fa-solid fa-print"></i> CETAK ULANG FORMULIR (F4)';
-        
-        // Membuka dialog print/save PDF browser
-        window.print(); 
+    function isiTanggalHariIni() {
+        const d = new Date();
+        $('input_tgl_ttd').value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
     }
-    
-    // Inisialisasi awal
-    window.onload = function() {
-        updateNamaSekolah(); 
+
+    function formulirBaru() {
+        if (!confirm("Kosongkan formulir untuk mengisi data anak lain?")) return;
+        form.reset();
+        $('input_cek_tgl').value = "";
+        for (const el of form.elements) el.style.border = "";
+        idKirim = buatId(); nomorDaftar = "";
+        $('pesan_status').className = "alert d-none";
+        isiTanggalHariIni(); aturWali(); sinkronUsia();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    window.onload = function () {
+        $('nama_sekolah').value = CONFIG.NAMA_SEKOLAH;
+        isiPilihanTahun();
+        isiTanggalHariIni();
+        updateNamaSekolah();
+        aturWali();
+        gantiTahun();
+    };
 </script>
 </body>
 </html>
