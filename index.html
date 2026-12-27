@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aplikasi SPMB - SDN MUARA BAKTI 01</title>
     
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -213,6 +214,40 @@
             
             .terima-kasih-img { text-align: center; margin-top: 10px; font-family: "Comic Sans MS", cursive, sans-serif; font-size: 32pt; font-weight: bold; color: #ff9800; text-shadow: 2px 2px 0px #000, -1px -1px 0 #d32f2f, 1px -1px 0 #d32f2f, -1px 1px 0 #d32f2f, 1px 1px 0 #d32f2f; }
         }
+
+        /* ==================== KOP (layar & cetak) ==================== */
+        .kop { display: block; width: 100%; height: auto; }
+        .kop text { font-family: 'Arial Black', Arial, sans-serif; font-weight: 900; }
+        .kop-sekolah { fill: #1a237e; letter-spacing: 1.5px; }
+        .kop-tahun { fill: #fff; font-size: 27px; stroke: #04143f; stroke-width: 3px; paint-order: stroke; }
+        .kop-tahun tspan { fill: #ffa41b; }
+        #dialog_sukses { display: none; }
+
+        /* ==================== TEMA CERIA (layar) ==================== */
+        @media screen {
+            body { font-family: 'Nunito', 'Segoe UI', sans-serif; background: linear-gradient(-45deg,#dbeafe,#fce7f3,#fef9c3,#dcfce7); background-size: 400% 400%; animation: latar 18s ease infinite; min-height: 100vh; }
+            @keyframes latar { 0%,100% { background-position: 0 50% } 50% { background-position: 100% 50% } }
+            .dashboard-card { border-radius: 26px; overflow: clip; box-shadow: 0 20px 50px rgba(26,42,108,.18); }
+            .kop-web { background: #fff; padding: 14px 12px 8px; animation: muncul .8s cubic-bezier(.2,1.4,.4,1) both; }
+            @keyframes muncul { from { opacity: 0; transform: translateY(-18px) scale(.95) } }
+            .header-section { background: linear-gradient(90deg,#1565c0,#7b1fa2,#ef6c00,#1565c0); background-size: 300% 100%; animation: latar 12s linear infinite; padding: 12px; gap: 8px; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            .chip { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4); border-radius: 50px; padding: 5px 16px; font-weight: 700; font-size: .85rem; }
+            .kemajuan { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.93); backdrop-filter: blur(8px); padding: 10px 24px; box-shadow: 0 4px 12px rgba(0,0,0,.08); color: #1a237e; }
+            .rel { height: 10px; background: #e5e7eb; border-radius: 20px; overflow: hidden; margin-top: 4px; }
+            #isi_maju { height: 100%; width: 0; border-radius: 20px; background: linear-gradient(90deg,#1e88e5,#43a047,#fdd835); transition: width .5s; }
+            .section-container { border-radius: 22px; box-shadow: 0 6px 18px rgba(0,0,0,.07); transition: transform .25s, box-shadow .25s; }
+            .section-container:focus-within { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(21,101,192,.2); }
+            .section-title i { background: #fff; width: 40px; height: 40px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,.12); color: #1565c0; }
+            .form-control, .form-select { border-radius: 12px; border: 2px solid #e3e8f0; }
+            .form-control:focus, .form-select:focus { border-color: #42a5f5; box-shadow: 0 0 0 4px rgba(66,165,245,.2); }
+            .btn-simpan { border-radius: 50px; background: linear-gradient(90deg,#11998e,#38ef7d,#11998e); background-size: 200% 100%; animation: latar 5s ease infinite; }
+            .info-pintar { font-size: .75rem; font-weight: 700; margin: -8px 0 10px; }
+            #dialog_sukses[open] { display: block; border: 0; border-radius: 28px; padding: 30px; text-align: center; width: min(92vw,420px); box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: muncul .5s cubic-bezier(.2,1.5,.4,1); }
+            #dialog_sukses::backdrop { background: rgba(10,20,60,.55); backdrop-filter: blur(4px); }
+            .centang { width: 78px; height: 78px; margin: 0 auto 12px; border-radius: 50%; background: linear-gradient(135deg,#11998e,#38ef7d); color: #fff; font-size: 36px; display: flex; align-items: center; justify-content: center; }
+            .nomor { font-size: 1.6rem; font-weight: 900; color: #1a237e; background: #fff8c4; border: 2px dashed #fbc02d; border-radius: 16px; padding: 8px; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     </style>
 </head>
 <body>
@@ -220,17 +255,16 @@
 <div class="container" id="main-content">
     <div class="dashboard-card shadow">
         
+        <div class="kop-web"><svg class="kop " viewBox="0 0 666 226" role="img" aria-label="Kop formulir Dapodik">
+    <image href="kop.png" width="666" height="226"/>
+    <text class="kop-sekolah" x="325" y="178" text-anchor="middle"></text>
+    <text class="kop-tahun" x="563" y="111" text-anchor="middle" transform="rotate(-9 563 102)"></text>
+</svg></div>
         <div class="header-section">
-            <div style="background: white; padding:10px; border-radius:10px; display: flex; align-items: center; justify-content: center;">
-                <img src="https://freeimghost.com/images/2026/01/22/Kabupaten-Bekasi.md.png" alt="Logo Kab Bekasi" class="logo" onerror="this.parentElement.style.display='none'" style="width: 70px; height: auto;">
-            </div>
-            <div class="header-text">
-                <h2 class="fw-bold mb-0">SISTEM PENERIMAAN MURID BARU (SPMB)</h2>
-<h4 class="mb-0">Tahun Pelajaran <span id="web_tahun_pelajaran"></span></h4>
-                <p class="mb-0 mt-2 opacity-75 fw-bold" id="web_nama_sekolah"><i class="fa-solid fa-school"></i> SDN MUARA BAKTI 01</p>
-            </div>
+            <span class="chip"><i class="fa-solid fa-school"></i> <span id="web_nama_sekolah"></span></span>
+            <span class="chip"><i class="fa-solid fa-calendar-days"></i> TP <span id="web_tahun_pelajaran"></span></span>
+            <span class="chip"><i class="fa-solid fa-wand-magic-sparkles"></i> SPMB Online</span>
         </div>
-
         <img src="gambar.png" alt="Siswa TK, SD, dan SMP" class="banner-jenjang" onerror="this.style.display='none'">
 
         <div class="p-4 bg-white border-bottom border-top">
@@ -263,6 +297,11 @@
                 <li><strong>NISN:</strong> kosongkan jika masuk TK atau belum pernah sekolah. <strong>Wajib diisi</strong> jika masuk SD dari TK/RA/PAUD atau pindahan.</li>
                 <li>Klik <strong>SIMPAN &amp; CETAK</strong>. Data tersimpan ke panitia, lalu cetak pada kertas <strong>F4 (Folio)</strong>.</li>
             </ol>
+        </div>
+
+        <div class="kemajuan">
+            <div class="d-flex justify-content-between small fw-bold"><span id="teks_maju">Mulai dari tanggal lahir anak</span><span id="persen_maju">0%</span></div>
+            <div class="rel"><div id="isi_maju"></div></div>
         </div>
 
         <form id="formPendaftaran" class="px-4 pb-4" onsubmit="event.preventDefault();" novalidate>
@@ -301,7 +340,7 @@
                     <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-map-location-dot"></i> Tempat Lahir</label><input type="text" name="tempat_lahir" class="form-control" data-up="1"></div>
                     <div class="col-md-4"><label><i class="fa-solid fa-calendar-days"></i> Tanggal Lahir</label><input type="date" name="tgl_lahir" id="tgl_asli" class="form-control" readonly></div>
                     
-                    <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-address-card"></i> NIK Siswa (16 Digit)</label><input type="text" inputmode="numeric" name="nik" class="form-control" placeholder="Harus 16 Digit Angka" oninput="validasi16Digit(this)"></div>
+                    <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-address-card"></i> NIK Siswa (16 Digit)</label><input type="text" inputmode="numeric" name="nik" class="form-control" placeholder="Harus 16 Digit Angka" oninput="validasi16Digit(this)"><div id="info_nik" class="info-pintar"></div></div>
                     <div class="col-md-4"><label class="wajib"><i class="fa-solid fa-users-rectangle"></i> No. Kartu Keluarga</label><input type="text" inputmode="numeric" name="no_kk" class="form-control" placeholder="Harus 16 Digit Angka" oninput="validasi16Digit(this)"></div>
                     
                     <div class="col-md-4"><label><i class="fa-solid fa-file-contract"></i> No. Akte Kelahiran</label><input type="text" name="no_akte" class="form-control"></div>
@@ -573,33 +612,27 @@
     </div>
 </div>
 
+<dialog id="dialog_sukses" class="no-print">
+    <div class="centang"><i class="fa-solid fa-check"></i></div>
+    <h4 class="fw-bold mb-1">Pendaftaran Tersimpan!</h4>
+    <p class="mb-2 text-muted" id="sukses_nama"></p>
+    <div class="nomor" id="sukses_nomor"></div>
+    <div class="d-flex gap-2 mt-3 justify-content-center">
+        <button type="button" class="btn btn-primary rounded-pill px-4" onclick="cetak()"><i class="fa-solid fa-print"></i> Cetak Ulang</button>
+        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" onclick="this.closest('dialog').close()">Tutup</button>
+    </div>
+</dialog>
+
 <div id="print-area">
     
     <div class="page-container">
         <img src="tutwuri.png" class="watermark-logo" alt="Watermark">
         
-        <div class="header-dapodik-wrapper">
-            <div class="logo-dapodik-container">
-                <div class="ruang-logo">
-                    <img src="dapodik.png" alt="Logo Dapodik" style="max-width: 100%; max-height: 100%; object-fit: contain;">
-                </div>
-                <div class="title-wrapper">
-                    <h1 class="dapodik-blue">dapodik</h1>
-                    <h2 class="dapodik-orange">Data Pokok Pendidikan</h2>
-                </div>
-            </div>
-            
-            <div class="ribbon-sekolah" id="print_ribbon_sekolah">
-                SDN MUARA BAKTI 01
-            </div><br>
-            
-            <div class="title-hitam">
-                FORMULIR PESERTA DIDIK BARU / PINDAHAN
-            </div>
-            <div class="print-tahun-pelajaran">
-                TAHUN PELAJARAN <span id="p_tahun_pelajaran"></span>
-            </div>
-        </div>
+        <div class="header-dapodik-wrapper"><svg class="kop kop-cetak" viewBox="0 0 666 226" role="img" aria-label="Kop formulir Dapodik">
+    <image href="kop.png" width="666" height="226"/>
+    <text class="kop-sekolah" x="325" y="178" text-anchor="middle"></text>
+    <text class="kop-tahun" x="563" y="111" text-anchor="middle" transform="rotate(-9 563 102)"></text>
+</svg><span id="p_tahun_pelajaran" hidden></span></div>
 
         <div class="row-tgl-nis">
             <div>Tanggal Pendaftaran : &nbsp;&nbsp;<span id="p_tgl_daftar" style="border: 1px solid #999; padding: 2px 10px;"></span><br>
@@ -769,6 +802,8 @@
     function gantiTahun() {
         const tp = $('input_tahun_pelajaran').value;
         $('web_tahun_pelajaran').innerText = tp;
+        const [a, b] = tp.split('/');
+        document.querySelectorAll('.kop-tahun').forEach(t => t.innerHTML = a + '<tspan>/' + b + '</tspan>');
         $('p_tahun_pelajaran').innerText = tp;
         $('footer_tahun').innerText = tahunAwal();
         $('label_acuan').innerText = "1 Juli " + tahunAwal();
@@ -779,10 +814,14 @@
     function updateNamaSekolah() {
         const nama = $('nama_sekolah').value.toUpperCase();
         document.title = "Aplikasi SPMB - " + nama;
-        $('web_nama_sekolah').innerHTML = '<i class="fa-solid fa-school"></i> ';
-        $('web_nama_sekolah').append(nama);
+        $('web_nama_sekolah').innerText = nama;
         $('footer_nama_sekolah').innerText = nama;
-        $('print_ribbon_sekolah').innerText = nama;
+        document.querySelectorAll('.kop-sekolah').forEach(t => {
+            t.textContent = nama;
+            t.setAttribute('font-size', Math.min(19, 370 / Math.max(nama.length, 1)));
+            if (nama.length > 20) { t.setAttribute('textLength', 270); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+            else t.removeAttribute('textLength');
+        });
     }
 
     // Usia tepat pada tanggal 1 Juli tahun ajaran (tahun, bulan, hari)
@@ -870,6 +909,31 @@
         }
     });
 
+    // NIK memuat tanggal lahir (digit 7-12; perempuan tanggal + 40). Hanya pengingat.
+    function cekNIK() {
+        const nik = F('nik').value, tgl = F('tgl_lahir').value, jk = F('jk').value, el = $('info_nik');
+        el.innerText = "";
+        if (!nik) return;
+        if (nik.length < 16) { el.className = "info-pintar text-secondary"; el.innerText = nik.length + "/16 digit"; return; }
+        if (!tgl || !jk) return;
+        const [y, m, d] = tgl.split('-');
+        const harus = String(+d + (jk === "Perempuan" ? 40 : 0)).padStart(2, '0') + m + y.slice(2);
+        const cocok = nik.slice(6, 12) === harus;
+        el.className = "info-pintar " + (cocok ? "text-success" : "text-danger");
+        el.innerText = cocok ? "✔ NIK sesuai tanggal lahir dan jenis kelamin" : "⚠ NIK tidak cocok dengan tanggal lahir/jenis kelamin. Cek lagi di KK.";
+    }
+
+    function perbaruiKemajuan() {
+        const nama = ['asal','nama','jk','tempat_lahir','nik','no_kk','agama','alamat','desa','kecamatan','kabupaten','provinsi','hp','ibu_nama','jarak'];
+        const terbuka = !$('area_isian').disabled;
+        const isi = terbuka ? nama.filter(n => F(n).value.trim()).length : 0;
+        const persen = Math.round(isi / nama.length * 100);
+        $('isi_maju').style.width = persen + "%";
+        $('persen_maju').innerText = persen + "%";
+        $('teks_maju').innerText = !terbuka ? "Mulai dari tanggal lahir anak" : persen === 100 ? "Lengkap! Silakan simpan 🎉" : "Tinggal " + (nama.length - isi) + " isian wajib lagi 💪";
+    }
+    ['input','change','click'].forEach(ev => document.addEventListener(ev, () => { cekNIK(); perbaruiKemajuan(); }));
+
     function periksa() {
         const v = (n) => F(n).value.trim();
         const wajib = [["asal","Asal Sebelumnya"],["nama","Nama Lengkap"],["jk","Jenis Kelamin"],["tempat_lahir","Tempat Lahir"],
@@ -939,6 +1003,9 @@
             nomorDaftar = hasil.nomor;
             pesan((hasil.diperbarui ? "Data berhasil diperbarui. " : "Data berhasil disimpan. ") + "No. Pendaftaran: " + hasil.nomor, "success");
             cetak();
+            $('sukses_nama').innerText = F('nama').value;
+            $('sukses_nomor').innerText = hasil.nomor;
+            $('dialog_sukses').showModal();
         } catch (e) {
             pesan("Gagal menghubungi spreadsheet. Periksa internet lalu klik Simpan lagi (tidak akan tercatat ganda).", "danger");
         } finally {
@@ -995,7 +1062,7 @@
         for (const el of form.elements) el.style.border = "";
         idKirim = buatId(); nomorDaftar = "";
         $('pesan_status').className = "alert d-none";
-        isiTanggalHariIni(); aturWali(); sinkronUsia();
+        isiTanggalHariIni(); aturWali(); sinkronUsia(); cekNIK(); perbaruiKemajuan();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
